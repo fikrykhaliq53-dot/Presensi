@@ -11,6 +11,7 @@
     :root, [data-theme="emerald"] {
       --primary: #059669;
       --primary-dark: #047857;
+      --primary-soft: #d1fae5;
       --accent: #0f172a;
       --bg: #f0fdf4;
       --card: #ffffff;
@@ -27,6 +28,7 @@
     [data-theme="indigo"] {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
       --accent: #1e293b;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -43,6 +45,7 @@
     [data-theme="dark"] {
       --primary: #10b981;
       --primary-dark: #059669;
+      --primary-soft: #064e3b;
       --accent: #38bdf8;
       --bg: #0b1120;
       --card: #111827;
@@ -61,27 +64,36 @@
     html, body {
       width: 100%; max-width: 100%; overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.4; padding-bottom: 30px;
+      background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 32px;
+    }
+
+    /* ===== FULL-WIDTH CONTAINER (LEGA DI LAPTOP & TV) ===== */
+    .container {
+      width: 100%; max-width: none; margin: 0 auto; padding: 0 10px;
+    }
+    @media (min-width: 1024px) {
+      .container { padding: 0 24px; }
     }
 
     /* ===== HEADER ===== */
     .header {
       background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       position: sticky; top: 0; z-index: 40;
     }
-    .brand h1 { font-size: 1.02rem; color: var(--primary); font-weight: 800; line-height: 1.15; }
-    .brand p { font-size: 0.68rem; color: var(--muted); }
-    .hdr-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    @media (min-width: 1024px) { .header { padding: 10px 24px; } }
+    .brand h1 { font-size: 1.1rem; color: var(--primary); font-weight: 800; line-height: 1.15; }
+    .brand p { font-size: 0.72rem; color: var(--muted); }
+    .hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 
     .live-clock-pill {
       background: var(--surface); border: 1px solid var(--border);
-      padding: 4px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
       font-variant-numeric: tabular-nums; color: var(--text);
     }
     .net-badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 7px; border-radius: 999px; font-size: 0.66rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
       border: 1px solid var(--border); background: var(--surface);
     }
     .net-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
@@ -93,20 +105,19 @@
     .net-off .net-dot { background: #ef4444; }
 
     .icon-btn {
-      padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+      padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
+    .icon-btn:hover { background: var(--surface); }
     .icon-btn.unlocked { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 8px; }
-
-    /* ===== NAV TABS (ADMIN TERSEMBUNYI SEBELUM LOGIN) ===== */
+    /* ===== NAV TABS ===== */
     .tabs {
       display: flex; background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px 10px 0 0; overflow: hidden; margin-top: 8px;
+      border-radius: 12px 12px 0 0; overflow: hidden; margin-top: 10px;
     }
     .tab-btn {
-      flex: 1; padding: 10px 4px; font-size: 0.72rem; font-weight: 700;
+      flex: 1; padding: 11px 6px; font-size: 0.76rem; font-weight: 700;
       color: var(--muted); background: transparent; border: none; border-bottom: 3px solid transparent;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
@@ -116,42 +127,102 @@
 
     .panel {
       background: var(--card); border: 1px solid var(--border); border-top: none;
-      border-radius: 0 0 10px 10px; padding: 12px; display: none; width: 100%;
+      border-radius: 0 0 12px 12px; padding: 14px; display: none; width: 100%;
     }
     .panel.active { display: block; }
 
     @media (min-width: 820px) {
-      .tab-btn { flex-direction: row; justify-content: center; font-size: 0.86rem; gap: 6px; padding: 12px; }
-      .grid-2 { display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: start; }
+      .tab-btn { flex-direction: row; justify-content: center; font-size: 0.88rem; gap: 7px; padding: 13px; }
+      .panel { padding: 18px 20px; }
     }
-    @media (max-width: 819px) {
-      .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    /* ===== LAYOUT 2 KOLOM LEGA UNTUK SCAN & DAFTAR WAJAH ===== */
+    .split-layout {
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start;
+    }
+    @media (min-width: 900px) {
+      .split-layout.scan-grid { grid-template-columns: minmax(380px, 46%) 1fr; gap: 22px; }
+      .split-layout.reg-grid { grid-template-columns: 420px 1fr; gap: 22px; }
     }
 
     /* ===== SCHEDULE LIVE BANNER ===== */
     .sched-banner {
-      padding: 8px 11px; border-radius: 10px; margin-bottom: 10px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 0.76rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface);
+      padding: 9px 14px; border-radius: 10px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface);
     }
     .sched-banner.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .sched-banner.late { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .sched-banner.closed { background: var(--surface); color: var(--muted); }
 
+    /* ===== CAMERA BOX & SCAN ANIMATION ===== */
+    .inline-cam-box {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: #1e293b; border-radius: 14px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; color: #cbd5e1;
+      border: 2px solid var(--border);
+    }
+    .inline-cam-box video {
+      width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);
+    }
+    .cam-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; text-align: center;
+      padding: 20px; background: #1e293b; z-index: 2;
+    }
+    .cam-placeholder.hidden { display: none; }
+
+    /* Bracket Sudut Elegan */
+    .scan-brackets {
+      position: absolute; inset: 14% 20%; pointer-events: none; z-index: 3; display: none;
+    }
+    .scan-brackets.active { display: block; }
+    .scan-brackets::before, .scan-brackets::after {
+      content: ""; position: absolute; width: 28px; height: 28px; border-color: rgba(255,255,255,0.85); border-style: solid;
+    }
+    .scan-brackets::before { top: 0; left: 0; border-width: 3px 0 0 3px; border-radius: 8px 0 0 0; }
+    .scan-brackets::after { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 8px 0; }
+
+    /* Garis Laser Pemindai */
+    .scan-laser {
+      position: absolute; left: 16%; right: 16%; height: 2px;
+      background: linear-gradient(90deg, transparent, #10b981, transparent);
+      box-shadow: 0 0 12px #10b981;
+      z-index: 4; display: none; pointer-events: none;
+      animation: laserMove 2s ease-in-out infinite;
+    }
+    .scan-laser.active { display: block; }
+    @keyframes laserMove {
+      0% { top: 18%; opacity: 0.4; }
+      50% { top: 82%; opacity: 1; }
+      100% { top: 18%; opacity: 0.4; }
+    }
+
+    /* Badge Hasil Scan Langsung */
+    .scan-status-bar {
+      margin-top: 10px; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid #a7f3d0; background: #ecfdf5; color: #065f46;
+      font-weight: 800; font-size: 0.86rem; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .scan-status-bar.late { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+    .scan-status-bar.idle { background: var(--surface); border-color: var(--border); color: var(--muted); }
+
     /* ===== FORMS & BUTTONS ===== */
-    .form-group { margin-top: 8px; }
-    label.lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .form-group { margin-top: 10px; }
+    label.lbl { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     input[type="text"], input[type="date"], input[type="month"], input[type="time"], input[type="password"], select {
-      width: 100%; min-width: 0; padding: 9px 10px; font-size: 0.84rem;
+      width: 100%; min-width: 0; padding: 9px 11px; font-size: 0.85rem;
       border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text);
     }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .row-3 { grid-template-columns: 1fr; } }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 10px 12px; border: none; border-radius: 8px;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border: none; border-radius: 8px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
       color: #fff; background: var(--primary); width: 100%;
     }
     .btn:hover { background: var(--primary-dark); }
@@ -160,130 +231,115 @@
     .btn-amber { background: #d97706; }
     .btn-red { background: #dc2626; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 9px; font-size: 0.73rem; width: auto; }
-    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.76rem; width: auto; }
+    .btn-group { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
 
-    .chip-group { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
-      padding: 6px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
       border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .btn-scan-big {
-      width: 100%; padding: 16px; font-size: 1.08rem; font-weight: 800;
-      border: none; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; cursor: pointer; margin-top: 10px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.16);
+    .slider-card {
+      margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface);
     }
-    .btn-scan-big.takzir { background: linear-gradient(135deg, #ea580c, #c2410c); }
 
-    /* ===== 3 MODE LIVE SCAN OVERLAY ===== */
+    /* ===== OVERLAY LIVE SCAN (SEMI-BLUR GLASS & FULL) ===== */
     #scanOverlay {
-      display: none; position: fixed; inset: 0; z-index: 900; background: var(--bg);
-      flex-direction: column; overflow: hidden;
+      display: none; position: fixed; inset: 0; z-index: 950;
+      background: #0f172a; flex-direction: column; overflow: hidden;
     }
     #scanOverlay.active { display: flex; }
-    #scanOverlay.mode-full { background: #000; }
-    #scanOverlay.mode-full .scan-body { position: relative; flex: 1; display: block; }
-    #scanOverlay.mode-full .scan-cam-wrap { position: absolute; inset: 0; border-radius: 0; height: 100%; }
-    #scanOverlay.mode-full .scan-info-wrap {
-      position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
-      background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
-      color: #fff; border: none; padding: 14px;
+    .ov-bg-blur {
+      position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px);
+      object-fit: cover; filter: blur(22px) brightness(0.45); transform: scaleX(-1); z-index: 1;
+    }
+    .ov-top {
+      position: relative; z-index: 10; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(15,23,42,0.55); backdrop-filter: blur(10px); color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .ov-body {
+      position: relative; z-index: 5; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; gap: 16px;
+    }
+    .ov-cam-window {
+      position: relative; width: min(82vw, 340px); height: min(82vw, 340px);
+      border-radius: 50%; overflow: hidden; border: 4px solid rgba(255,255,255,0.7);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45); background: #000;
+    }
+    .ov-cam-window.matched { border-color: #10b981; box-shadow: 0 0 36px rgba(16,185,129,0.65); }
+    .ov-cam-window video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+    #scanOverlay.mode-full .ov-bg-blur { display: none; }
+    #scanOverlay.mode-full .ov-body { padding: 0; }
+    #scanOverlay.mode-full .ov-cam-window {
+      position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; border: none;
+    }
+    #scanOverlay.mode-full .ov-glass-card {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 8;
     }
 
-    .scan-top {
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; z-index: 10;
-    }
-    .scan-body { flex: 1; display: grid; grid-template-rows: 54% 46%; gap: 8px; padding: 8px; overflow: hidden; }
-    @media (min-width: 820px) {
-      .scan-body { grid-template-rows: 1fr; grid-template-columns: 1.15fr 0.85fr; }
-    }
-    .scan-cam-wrap {
-      position: relative; background: #0f172a; border-radius: 16px; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .scan-cam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-    .scan-frame {
-      position: absolute; width: min(56%, 240px); height: min(74%, 280px);
-      border: 2px solid rgba(255,255,255,0.75); border-radius: 26px; pointer-events: none;
+    .ov-glass-card {
+      width: min(92vw, 440px); padding: 14px 18px; border-radius: 16px;
+      background: rgba(15,23,42,0.68); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.18); color: #fff; text-align: center;
     }
 
-    #scanOverlay.mode-compact .scan-body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    #scanOverlay.mode-compact .scan-cam-wrap {
-      width: min(76vw, 290px); height: min(76vw, 290px); border-radius: 50%;
-      border: 4px solid var(--primary); box-shadow: 0 0 24px rgba(16,185,129,0.35);
-    }
-    #scanOverlay.mode-compact .scan-info-wrap { width: 100%; max-width: 440px; flex: 0; }
-
-    .scan-info-wrap {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
-    }
-    .scan-result-box {
-      padding: 10px; border-radius: 10px; text-align: center; font-weight: 800; font-size: 0.92rem;
-      background: var(--surface); border: 1px solid var(--border);
-    }
-    .scan-result-box.ok { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .scan-result-box.late { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-
-    /* ===== DASHBOARD & REKAP TOGGLE ===== */
+    /* ===== DASHBOARD & REKAP ===== */
     .toggle-bar {
-      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px;
-      padding: 7px 9px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      align-items: center; font-size: 0.72rem; font-weight: 700;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+      padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      align-items: center; font-size: 0.76rem; font-weight: 700;
     }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
     }
-    .kpi-card .k-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .kpi-card .k-val { font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+    .kpi-card .k-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi-card .k-val { font-size: 1.5rem; font-weight: 800; margin-top: 2px; }
 
-    .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 7px; margin-bottom: 10px; }
-    .prog-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; }
+    .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .prog-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 0.78rem; }
     .bar-bg { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 5px; }
     .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
 
-    /* ===== TABEL MATRIKS BULANAN (MIRIP CONTOH GAMBAR) ===== */
+    /* ===== TABEL ===== */
     .table-wrap {
       width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; max-height: 560px;
+      border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; max-height: 580px;
     }
-    table.matriks { width: 100%; border-collapse: collapse; font-size: 0.76rem; min-width: 680px; }
+    table.matriks { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    table.matriks.wide { min-width: 820px; }
     table.matriks th, table.matriks td {
-      padding: 6px 5px; border: 1px solid var(--border); text-align: center; white-space: nowrap;
+      padding: 7px 6px; border: 1px solid var(--border); text-align: center; white-space: nowrap;
     }
     table.matriks th { background: var(--th-bg); color: var(--th-text); font-weight: 700; position: sticky; top: 0; z-index: 3; }
     table.matriks th.th-libur { background: var(--libur-th) !important; color: #fff !important; }
     table.matriks td.td-libur { background: var(--libur-bg) !important; color: var(--libur-text) !important; font-weight: 700; }
-    table.matriks td.sticky-no, table.matriks th.sticky-no { position: sticky; left: 0; z-index: 2; width: 34px; }
-    table.matriks td.sticky-nama, table.matriks th.sticky-nama { position: sticky; left: 34px; z-index: 2; text-align: left; font-weight: 700; min-width: 165px; }
+    table.matriks td.sticky-no, table.matriks th.sticky-no { position: sticky; left: 0; z-index: 2; width: 38px; }
+    table.matriks td.sticky-nama, table.matriks th.sticky-nama { position: sticky; left: 38px; z-index: 2; text-align: left; font-weight: 700; min-width: 175px; }
     table.matriks td.sticky-no, table.matriks td.sticky-nama { background: var(--card); }
     table.matriks th.sticky-no, table.matriks th.sticky-nama { z-index: 4; }
     .st-h { color: #16a34a; font-weight: 800; }
     .st-s { color: #be123c; font-weight: 800; }
-    .st-i { color: #2563eb; font-weight: 800; background: #eff6ff; font-weight: 800; }
+    .st-i { color: #2563eb; font-weight: 800; background: #eff6ff; }
     .st-a { color: #b45309; font-weight: 800; }
+    .st-n { color: #94a3b8; font-weight: 600; }
 
-    /* ===== REGISTER WAJAH ===== */
-    .cam-reg {
-      position: relative; width: 100%; max-width: 380px; aspect-ratio: 4/3;
-      background: #0f172a; border-radius: 14px; overflow: hidden; margin: 8px auto;
-      display: flex; align-items: center; justify-content: center; color: #cbd5e1;
-    }
-    .cam-reg video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-    .acc-badge {
-      padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
-      display: inline-block; margin-top: 6px;
+    .avatar-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--primary-soft);
+      color: var(--primary-dark); font-weight: 800; font-size: 0.72rem; margin-right: 6px;
     }
 
-    /* ===== ADMIN SUB-TABS ===== */
-    .admin-subtabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    /* ===== ADMIN ===== */
+    .admin-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .admin-sec { display: none; }
     .admin-sec.active { display: block; }
 
@@ -302,17 +358,17 @@
     /* ===== MODAL & TOAST ===== */
     .modal-bg {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      z-index: 1100; align-items: center; justify-content: center; padding: 14px;
+      z-index: 1200; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.active { display: flex; }
     .modal-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; width: 100%; max-width: 340px; text-align: center;
+      padding: 20px; width: 100%; max-width: 340px; text-align: center;
     }
     .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700; z-index: 1400; display: none; max-width: 92vw; text-align: center;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; z-index: 1400; display: none; max-width: 92vw; text-align: center;
     }
     .hidden-input { display: none; }
   </style>
@@ -328,6 +384,7 @@
     <div class="hdr-right">
       <span class="live-clock-pill" id="hdrClock">00:00:00</span>
       <span class="net-badge" id="netBadge"><span class="net-dot"></span><span id="netText">Cek</span></span>
+      <button class="icon-btn" onclick="toggleFullscreen()" title="Layar Penuh">⛶</button>
       <button class="icon-btn" onclick="cycleTheme()" title="Ganti Tema">🎨</button>
       <button class="icon-btn" id="btnLock" onclick="onLockClick()" title="Mode Admin">🔒</button>
     </div>
@@ -338,78 +395,113 @@
     <div class="modal-box">
       <div style="font-size:2rem;">🔐</div>
       <h3 style="margin:6px 0;">Login Admin</h3>
-      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Masukkan PIN untuk membuka menu Admin.</p>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Masukkan PIN untuk membuka menu Admin.</p>
       <input type="password" id="inpPinModal" placeholder="PIN Admin (default: 1234)" style="text-align:center;" onkeydown="if(event.key==='Enter')submitPin()">
-      <div class="btn-group" style="margin-top:10px;">
+      <div class="btn-group" style="margin-top:12px;">
         <button class="btn" style="flex:1;" onclick="submitPin()">Masuk</button>
         <button class="btn btn-outline btn-sm" onclick="closePinModal()">Batal</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== OVERLAY LIVE SCAN (3 MODE) ==================== -->
-  <div id="scanOverlay" class="mode-split">
-    <div class="scan-top">
-      <div style="font-size:0.78rem;font-weight:800;" id="scanTopLabel">Sekolah • Apel Sekolah</div>
-      <div style="display:flex;gap:4px;align-items:center;">
-        <button class="icon-btn" onclick="setScanLayout('split')" title="Split HP">Split</button>
-        <button class="icon-btn" onclick="setScanLayout('compact')" title="Compact">Bulat</button>
-        <button class="icon-btn" onclick="setScanLayout('full')" title="Full Kamera">Full</button>
-        <button class="icon-btn" onclick="switchFacing()">🔄</button>
-        <button class="icon-btn" onclick="toggleVoice()" id="btnVoiceScan">🔊</button>
-        <button class="icon-btn" onclick="closeScan()">✕</button>
+  <!-- ==================== OVERLAY LIVE SCAN (SEMI-BLUR GLASS & FULL) ==================== -->
+  <div id="scanOverlay" class="mode-glass">
+    <video id="ovBgVideo" class="ov-bg-blur" autoplay playsinline muted></video>
+    <div class="ov-top">
+      <div style="font-size:0.86rem;font-weight:800;" id="ovTopLabel">Sekolah • Apel Sekolah</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="icon-btn" onclick="setOverlayMode('glass')" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Glass</button>
+        <button class="icon-btn" onclick="setOverlayMode('full')" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Full</button>
+        <button class="icon-btn" onclick="switchFacing()" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">🔄</button>
+        <button class="icon-btn" onclick="toggleVoice()" id="btnVoiceOv" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">🔊</button>
+        <button class="icon-btn" onclick="closeOverlay()" style="background:#ef4444;color:#fff;border:none;">✕ Tutup</button>
       </div>
     </div>
-    <div class="scan-body">
-      <div class="scan-cam-wrap">
-        <video id="scanVideo" autoplay playsinline muted></video>
-        <div class="scan-frame"></div>
+    <div class="ov-body">
+      <div class="ov-cam-window" id="ovCamWin">
+        <video id="ovVideo" autoplay playsinline muted></video>
+        <div class="scan-laser active" id="ovLaser"></div>
       </div>
-      <div class="scan-info-wrap">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:700;">
-          <span id="scanClock" style="font-size:1.1rem;font-weight:800;color:var(--primary);">00:00:00</span>
-          <span id="scanSchedState">Memuat jadwal...</span>
+      <div class="ov-glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;margin-bottom:4px;">
+          <span id="ovClock" style="font-weight:800;font-size:1.05rem;">00:00:00</span>
+          <span id="ovSchedBadge" style="font-weight:700;color:#6ee7b7;">Siap Memindai</span>
         </div>
-        <div id="scanResultBox" class="scan-result-box">Arahkan wajah ke bingkai kamera...</div>
-        <div style="font-size:0.72rem;color:var(--muted);font-weight:700;">Baru Saja Presensi:</div>
-        <div id="scanMiniFeed" style="display:flex;flex-wrap:wrap;gap:4px;font-size:0.74rem;"></div>
+        <div id="ovResultMsg" style="font-size:0.96rem;font-weight:800;margin:4px 0;">Arahkan wajah ke kamera...</div>
+        <div id="ovAccText" style="font-size:0.78rem;color:#cbd5e1;"></div>
       </div>
     </div>
   </div>
 
   <div class="container">
-    <!-- NAVIGASI UMUM (ADMIN TERSEMBUNYI SEBELUM LOGIN) -->
+    <!-- NAVIGASI UMUM -->
     <div class="tabs no-print">
-      <button class="tab-btn active" data-tab="scan" onclick="switchTab('scan')"><span>📷</span><span>Scan</span></button>
+      <button class="tab-btn active" data-tab="scan" onclick="switchTab('scan')"><span>📷</span><span>Mode Presensi</span></button>
       <button class="tab-btn" data-tab="dashrekap" onclick="switchTab('dashrekap')"><span>📊</span><span>Dashboard &amp; Rekap</span></button>
       <button class="tab-btn" data-tab="daftar" onclick="switchTab('daftar')"><span>👤</span><span>Daftar Wajah</span></button>
       <button class="tab-btn" id="tabBtnAdmin" data-tab="admin" onclick="switchTab('admin')"><span>⚙️</span><span>Admin</span></button>
     </div>
 
-    <!-- ==================== TAB 1: SCAN ==================== -->
+    <!-- ==================== TAB 1: MODE PRESENSI (FULL-WIDTH 2 KOLOM) ==================== -->
     <div id="panel-scan" class="panel active">
       <div class="sched-banner" id="schedBanner">Memuat jadwal aktif...</div>
-      <div class="grid-2">
+      <div class="split-layout scan-grid">
+        <!-- KIRI: KAMERA BESAR LANGSUNG -->
         <div>
-          <label class="lbl">1. Pilih Unit Kegiatan</label>
-          <div class="chip-group" id="unitChips">
+          <div class="inline-cam-box">
+            <video id="inlineVideo" autoplay playsinline muted></video>
+            <div class="scan-brackets" id="inlineBrackets"></div>
+            <div class="scan-laser" id="inlineLaser"></div>
+            <div class="cam-placeholder" id="inlineCamPh">
+              <div style="font-size:2.4rem;">📷</div>
+              <p style="font-size:0.84rem;color:#cbd5e1;">Klik tombol di bawah untuk mulai scan wajah langsung,<br>atau pilih Mode Glass / Full.</p>
+              <button class="btn btn-blue" style="max-width:220px;" onclick="startInlineScan()">⏻ Nyalakan Kamera</button>
+            </div>
+          </div>
+
+          <div class="scan-status-bar idle" id="inlineStatus">
+            <span>[ ]</span><span id="inlineStatusText">Kamera siap diaktifkan</span>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="stopAllCams()">⏹ Matikan</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="switchFacingInline()">🔄 Putar</button>
+            <button class="btn btn-blue btn-sm" style="flex:1;" onclick="openOverlay('glass')">✨ Mode Glass</button>
+            <button class="btn btn-dark btn-sm" style="flex:1;" onclick="openOverlay('full')">⛶ Mode Full</button>
+          </div>
+
+          <div class="slider-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:700;">
+              <span>⚙️ Ketatnya Deteksi</span>
+              <span id="valTh" style="color:var(--primary);">0.45</span>
+            </div>
+            <input type="range" id="rangeTh" min="0.30" max="0.60" step="0.01" value="0.45" style="width:100%;margin-top:4px;" oninput="document.getElementById('valTh').textContent=this.value">
+            <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);">
+              <span>Lebih Ketat</span><span>Lebih Longgar</span>
+            </div>
+            <div style="display:flex;gap:14px;margin-top:8px;font-size:0.75rem;font-weight:700;flex-wrap:wrap;">
+              <label style="cursor:pointer;"><input type="checkbox" id="chkAnim" checked onchange="saveScanPrefs()"> Animasi &amp; % Live</label>
+              <label style="cursor:pointer;"><input type="checkbox" id="chkVoice" checked onchange="saveScanPrefs()"> Suara Ucapan</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANAN: LOG KEHADIRAN & FILTER UNIT -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:1rem;">📋 Log Kehadiran Hari Ini</strong>
+            <span style="font-size:0.74rem;color:var(--muted);" id="faceReadyInfo">Wajah aktif: 0</span>
+          </div>
+          <div class="row-2">
+            <div><label class="lbl">Tanggal</label><input type="date" id="scanTanggal" onchange="loadLogScan()"></div>
+            <div><label class="lbl">Presensi / Sesi</label><select id="scanSesi" onchange="updateSchedBanner();loadLogScan()"></select></div>
+          </div>
+          <div class="chip-group" id="unitChips" style="margin-top:8px;">
             <div class="chip active" data-unit="Sekolah" onclick="selectUnit('Sekolah')">🏫 Sekolah</div>
             <div class="chip" data-unit="Pesantren" onclick="selectUnit('Pesantren')">🕌 Pesantren</div>
             <div class="chip" data-unit="Diniyah" onclick="selectUnit('Diniyah')">📖 Diniyah</div>
             <div class="chip" data-unit="Takziran" onclick="selectUnit('Takziran')">⚠️ Takziran</div>
           </div>
-
-          <div class="row-2 form-group">
-            <div>
-              <label class="lbl">Tanggal</label>
-              <input type="date" id="scanTanggal" onchange="loadLogScan()">
-            </div>
-            <div>
-              <label class="lbl">Presensi / Sesi</label>
-              <select id="scanSesi" onchange="updateSchedBanner();loadLogScan()"></select>
-            </div>
-          </div>
-
           <div class="row-2 form-group" id="wrapTakzirJenis" style="display:none;">
             <div style="grid-column:1/3;">
               <label class="lbl">Jenis Takziran</label>
@@ -420,58 +512,40 @@
               </select>
             </div>
           </div>
-
-          <button class="btn-scan-big" id="btnOpenScan" onclick="openScan()">📷 MULAI LIVE SCAN</button>
-
-          <div class="btn-group">
-            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="setScanLayout('split');openScan()">Mode Split HP</button>
-            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="setScanLayout('compact');openScan()">Mode Bulat</button>
-            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="setScanLayout('full');openScan()">Mode Full</button>
-          </div>
-
-          <div class="form-group" style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);">
-            <span id="faceReadyInfo">Wajah aktif: 0</span>
-            <span id="queueInfo">Antrean: 0</span>
-          </div>
-          <div style="margin-top:6px;">
-            <label class="lbl">Ketatnya Deteksi: <span id="valTh">0.45</span></label>
-            <input type="range" id="rangeTh" min="0.30" max="0.60" step="0.01" value="0.45" style="width:100%;" oninput="document.getElementById('valTh').textContent=this.value">
-          </div>
-        </div>
-
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:0.9rem;">📋 Log Kehadiran Hari Ini</strong>
-            <button class="btn btn-outline btn-sm" onclick="loadLogScan()">🔄 Refresh</button>
-          </div>
-          <div class="table-wrap" style="max-height:380px;">
-            <table class="matriks" style="min-width:340px;">
-              <thead><tr><th>NO</th><th>NAMA</th><th>KELAS</th><th>STATUS</th></tr></thead>
-              <tbody id="tbodyScanLog"><tr><td colspan="4" style="color:var(--muted);">Belum ada data.</td></tr></tbody>
+          <div class="table-wrap" style="max-height:430px;">
+            <table class="matriks">
+              <thead><tr><th>NO</th><th>NAMA SANTRI</th><th>KELAS</th><th>STATUS</th></tr></thead>
+              <tbody id="tbodyScanLog"><tr><td colspan="4" style="color:var(--muted);padding:18px;">Belum ada data scan hari ini.</td></tr></tbody>
             </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin-top:6px;">
+            <span id="queueInfo">Antrean offline: 0</span>
+            <button class="btn btn-outline btn-sm" onclick="loadLogScan()">🔄 Refresh Log</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== TAB 2: DASHBOARD & REKAP (TERPADU & TOGGLEABLE) ==================== -->
+    <!-- ==================== TAB 2: DASHBOARD & REKAP ==================== -->
     <div id="panel-dashrekap" class="panel">
       <div class="print-only" style="border-bottom:3px solid var(--th-bg);padding-bottom:8px;margin-bottom:10px;text-align:center;">
         <h2 id="printTitle">Presensi Afaada</h2>
         <p id="printSub" style="font-size:0.84rem;"></p>
       </div>
 
-      <!-- Bar Saklar Tampilkan / Sembunyikan -->
       <div class="toggle-bar no-print">
         <span>👁️ Tampilkan:</span>
         <label style="cursor:pointer;"><input type="checkbox" id="tgKpi" checked onchange="applyDashToggles()"> KPI</label>
         <label style="cursor:pointer;"><input type="checkbox" id="tgGrafik" checked onchange="applyDashToggles()"> Grafik</label>
         <label style="cursor:pointer;"><input type="checkbox" id="tgFeed" checked onchange="applyDashToggles()"> Live Feed</label>
         <label style="cursor:pointer;"><input type="checkbox" id="tgTabel" checked onchange="applyDashToggles()"> Tabel Matriks</label>
+        <span style="margin-left:auto;color:var(--muted);">|</span>
+        <label style="cursor:pointer;" title="Jika aktif, tanggal tanpa log dianggap '-' (bukan Alpha)">
+          <input type="checkbox" id="chkAntiAlpha" checked onchange="loadDashRekap()"> Mode Adaptasi (Anti-Alpha)
+        </label>
       </div>
 
-      <!-- Kontrol Filter Dashboard & Rekap -->
-      <div class="no-print" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;">
+      <div class="no-print" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
         <div class="row-3">
           <div>
             <label class="lbl">Unit</label>
@@ -495,10 +569,7 @@
           </div>
         </div>
         <div class="row-3 form-group">
-          <div id="wrapRkSesi">
-            <label class="lbl">Sesi Spesifik</label>
-            <select id="rkSesi"><option value="Semua">Semua Sesi</option></select>
-          </div>
+          <div id="wrapRkSesi"><label class="lbl">Sesi Spesifik</label><select id="rkSesi"><option value="Semua">Semua Sesi</option></select></div>
           <div>
             <label class="lbl">Kelompok</label>
             <select id="rkGroupType" onchange="populateRkGroupVals()">
@@ -507,14 +578,8 @@
               <option value="kelas_diniyah">Per Kelas Diniyah</option>
             </select>
           </div>
-          <div id="wrapRkGroupVal">
-            <label class="lbl">Pilih Kelas / Kamar</label>
-            <select id="rkGroupVal"><option value="Semua">Semua</option></select>
-          </div>
-          <div id="wrapRkSantri" style="display:none;">
-            <label class="lbl">Pilih Santri</label>
-            <select id="rkSantriId"></select>
-          </div>
+          <div id="wrapRkGroupVal"><label class="lbl">Pilih Kelas / Kamar</label><select id="rkGroupVal"><option value="Semua">Semua</option></select></div>
+          <div id="wrapRkSantri" style="display:none;"><label class="lbl">Pilih Santri</label><select id="rkSantriId"></select></div>
         </div>
         <div class="btn-group">
           <button class="btn" style="flex:1;" onclick="loadDashRekap()">Tampilkan Data</button>
@@ -523,7 +588,6 @@
         </div>
       </div>
 
-      <!-- KPI Cards -->
       <div id="secKpi" class="kpi-grid">
         <div class="kpi-card"><div class="k-lbl">Total Hadir Hari Ini</div><div class="k-val" style="color:var(--primary);" id="kpiHadir">0 / 0</div></div>
         <div class="kpi-card"><div class="k-lbl">Putra</div><div class="k-val" style="color:#2563eb;" id="kpiPutra">0 / 0</div></div>
@@ -531,54 +595,81 @@
         <div class="kpi-card"><div class="k-lbl">Izin / Sakit / Telat</div><div class="k-val" style="color:#d97706;" id="kpiOther">0</div></div>
       </div>
 
-      <!-- Grafik Progres Per Kelas/Kamar -->
       <div id="secGrafik" class="prog-grid"></div>
 
-      <!-- Live Feed Scan Terakhir -->
-      <div id="secFeed" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:10px;">
-        <div style="font-size:0.74rem;font-weight:700;color:var(--muted);margin-bottom:4px;">🕒 Live Feed Scan Hari Ini</div>
-        <div id="dashFeedBox" style="display:flex;flex-wrap:wrap;gap:5px;font-size:0.74rem;">Belum ada data.</div>
+      <div id="secFeed" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:12px;">
+        <div style="font-size:0.74rem;font-weight:700;color:var(--muted);margin-bottom:5px;">🕒 Live Feed Scan Hari Ini</div>
+        <div id="dashFeedBox" style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.75rem;">Belum ada data.</div>
       </div>
 
-      <!-- Tabel Matriks Rekap (1-31) -->
       <div id="secTabel">
-        <div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px;">
-          Keterangan: <b class="st-h">•</b> = Hadir, <b class="st-s">S</b> = Sakit, <b class="st-i">I</b> = Izin, <b class="st-a">A</b> = Alpha, <b style="color:var(--libur-text);">L</b> = Libur
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">
+          Keterangan: <b class="st-h">•</b> = Hadir, <b class="st-s">S</b> = Sakit, <b class="st-i">I</b> = Izin, <b class="st-a">A</b> = Alpha, <b class="st-n">-</b> = Tidak Ada Sesi / Belum Mulai, <b style="color:var(--libur-text);">L</b> = Libur
         </div>
         <div class="table-wrap">
-          <table class="matriks" id="tblRekap">
+          <table class="matriks wide" id="tblRekap">
             <thead id="theadRk"><tr><th>No</th><th>Nama Santri</th></tr></thead>
-            <tbody id="tbodyRk"><tr><td colspan="2" style="color:var(--muted);padding:16px;">Klik "Tampilkan Data" untuk memuat rekap.</td></tr></tbody>
+            <tbody id="tbodyRk"><tr><td colspan="2" style="color:var(--muted);padding:18px;">Klik "Tampilkan Data" untuk memuat rekap.</td></tr></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- ==================== TAB 3: DAFTAR WAJAH (PUBLIK TANPA LOGIN) ==================== -->
+    <!-- ==================== TAB 3: DAFTAR WAJAH (2 KOLOM FULL-WIDTH) ==================== -->
     <div id="panel-daftar" class="panel">
-      <div style="max-width:520px;margin:0 auto;">
-        <h3 style="font-size:1rem;margin-bottom:4px;">Pendaftaran Wajah Santri</h3>
-        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Pilih kelas dan nama santri, arahkan wajah ke kamera, pastikan akurasi tinggi, lalu simpan.</p>
-        <div class="row-2">
-          <div>
-            <label class="lbl">Pilih Kelas</label>
-            <select id="regKelas" onchange="populateRegSantri()"></select>
+      <div class="split-layout reg-grid">
+        <!-- KIRI: KAMERA & DROPDOWN -->
+        <div>
+          <div class="inline-cam-box">
+            <video id="regVideo" autoplay playsinline muted></video>
+            <div class="scan-brackets active" id="regBrackets" style="display:none;"></div>
+            <div class="cam-placeholder" id="regCamPh">
+              <div style="font-size:2.4rem;">👤</div>
+              <p style="font-size:0.82rem;color:#cbd5e1;">Pilih santri di bawah atau klik tombol <b>Rekam</b> di daftar kanan.</p>
+              <button class="btn btn-blue" style="max-width:200px;" onclick="startRegCamera()">⏻ Nyalakan Kamera</button>
+            </div>
           </div>
-          <div>
-            <label class="lbl">Pilih Santri</label>
-            <select id="regSantri"></select>
+
+          <div class="row-2 form-group">
+            <div><label class="lbl">Filter Kelas</label><select id="regKelas" onchange="populateRegSantri()"></select></div>
+            <div><label class="lbl">Pilih Santri</label><select id="regSantri"></select></div>
+          </div>
+
+          <div class="scan-status-bar idle" id="regStatusBar">Akurasi Deteksi: - %</div>
+
+          <div class="btn-group">
+            <button class="btn btn-blue" style="flex:1;" onclick="captureRegFace()">📷 Scan Wajah</button>
+            <button class="btn btn-outline btn-sm" onclick="stopAllCams()">Matikan</button>
+          </div>
+          <button class="btn" style="margin-top:8px;" id="btnSaveFace" disabled onclick="saveRegFace()">💾 Simpan Wajah Santri</button>
+        </div>
+
+        <!-- KANAN: REKAP SUDAH & BELUM TERDAFTAR -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:1.02rem;">👥 Rekap Status Wajah Santri</strong>
+            <span class="chip active" id="regTotalBadge">0 Santri</span>
+          </div>
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px;">
+            <div class="kpi-card" style="padding:8px 10px;"><div class="k-lbl">Total</div><div class="k-val" style="font-size:1.2rem;" id="regStatTotal">0</div></div>
+            <div class="kpi-card" style="padding:8px 10px;"><div class="k-lbl">Sudah Ada ✅</div><div class="k-val" style="font-size:1.2rem;color:#16a34a;" id="regStatDone">0</div></div>
+            <div class="kpi-card" style="padding:8px 10px;"><div class="k-lbl">Belum Ada ⚠️</div><div class="k-val" style="font-size:1.2rem;color:#d97706;" id="regStatMiss">0</div></div>
+          </div>
+          <div class="row-2" style="margin-bottom:8px;">
+            <input type="text" id="regSearch" placeholder="🔍 Cari nama santri..." oninput="renderRegTable()">
+            <div class="chip-group" style="margin-top:0;align-items:center;">
+              <div class="chip active" data-rf="all" onclick="setRegFilter('all', this)">Semua</div>
+              <div class="chip" data-rf="done" onclick="setRegFilter('done', this)">Sudah</div>
+              <div class="chip" data-rf="miss" onclick="setRegFilter('miss', this)">Belum</div>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:430px;">
+            <table class="matriks">
+              <thead><tr><th>NO</th><th>NAMA SANTRI</th><th>KELAS</th><th>STATUS WAJAH</th><th>AKSI</th></tr></thead>
+              <tbody id="tbodyRegList"></tbody>
+            </table>
           </div>
         </div>
-        <div class="cam-reg">
-          <video id="regVideo" autoplay playsinline muted></video>
-        </div>
-        <div style="text-align:center;">
-          <button class="btn btn-outline btn-sm" onclick="startRegCamera()">Nyalakan Kamera</button>
-          <button class="btn btn-blue btn-sm" onclick="captureRegFace()">Scan Wajah</button>
-          <button class="btn btn-dark btn-sm" onclick="stopAllCams()">Matikan</button>
-          <div><span class="acc-badge" id="regAccBadge" style="background:var(--surface);border:1px solid var(--border);">Akurasi: - %</span></div>
-        </div>
-        <button class="btn" style="margin-top:10px;" id="btnSaveFace" disabled onclick="saveRegFace()">💾 Simpan Wajah Santri</button>
       </div>
     </div>
 
@@ -592,7 +683,6 @@
         <button class="chip" onclick="openAdminSec('takzir', this)">⚠️ Takziran</button>
       </div>
 
-      <!-- Identitas & Tema -->
       <div id="adm-identitas" class="admin-sec active">
         <div class="row-2">
           <div><label class="lbl">Judul Aplikasi</label><input type="text" id="cfgTitle"></div>
@@ -612,7 +702,6 @@
         <button class="btn" style="margin-top:10px;max-width:240px;" onclick="saveAdminConfig()">Simpan Identitas</button>
       </div>
 
-      <!-- Data Santri -->
       <div id="adm-santri" class="admin-sec">
         <div class="row-2">
           <div><label class="lbl">Nama Lengkap</label><input type="text" id="sNama"></div>
@@ -630,13 +719,11 @@
         </div>
       </div>
 
-      <!-- Jadwal & Batas Sesi -->
       <div id="adm-jadwal" class="admin-sec">
         <div id="admJadwalList"></div>
         <button class="btn btn-sm" style="margin-top:8px;" onclick="saveAdminJadwal()">Simpan Semua Jadwal</button>
       </div>
 
-      <!-- Kalender Libur -->
       <div id="adm-libur" class="admin-sec">
         <div class="row-3">
           <div><label class="lbl">Tanggal</label><input type="date" id="lbTgl"></div>
@@ -647,7 +734,6 @@
         <div id="admLiburList" style="margin-top:10px;font-size:0.8rem;"></div>
       </div>
 
-      <!-- Takziran -->
       <div id="adm-takzir" class="admin-sec">
         <div class="row-3">
           <div><label class="lbl">Pilih Santri</label><select id="tzSantri"></select></div>
@@ -673,13 +759,12 @@
     let activeStream = null;
     let scanTimer = null;
     let facingMode = "user";
-    let voiceOn = true;
     let isAdmin = false;
     let syncQueue = [];
     let cooldown = {};
-    let scannedFeed = [];
     let pendingFaceDesc = null;
     let lastMatriks = null;
+    let regFilter = "all";
 
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -688,8 +773,28 @@
     function cycleTheme() {
       const cur = document.documentElement.getAttribute("data-theme") || "emerald";
       const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-      applyTheme(next);
-      toast("Tema: " + next);
+      applyTheme(next); toast("Tema: " + next);
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    function saveScanPrefs() {
+      localStorage.setItem("pref_anim", document.getElementById("chkAnim").checked ? "1" : "0");
+      localStorage.setItem("pref_voice", document.getElementById("chkVoice").checked ? "1" : "0");
+    }
+    function loadScanPrefs() {
+      const a = localStorage.getItem("pref_anim");
+      const v = localStorage.getItem("pref_voice");
+      if (a !== null) document.getElementById("chkAnim").checked = a === "1";
+      if (v !== null) document.getElementById("chkVoice").checked = v === "1";
+    }
+    function animOn() { return document.getElementById("chkAnim").checked; }
+    function voiceOn() { return document.getElementById("chkVoice").checked; }
+    function toggleVoice() {
+      document.getElementById("chkVoice").checked = !voiceOn();
+      saveScanPrefs();
+      document.getElementById("btnVoiceOv").textContent = voiceOn() ? "🔊" : "🔇";
     }
 
     function setNet(state, txt) {
@@ -697,7 +802,6 @@
       el.className = "net-badge " + (state === "ok" ? "net-ok" : state === "slow" ? "net-slow" : "net-off");
       document.getElementById("netText").textContent = txt;
     }
-
     async function api(action, payload = {}) {
       if (!navigator.onLine) { setNet("off", "Offline"); throw new Error("Tidak ada internet."); }
       const t0 = performance.now();
@@ -711,29 +815,24 @@
       if (!json.ok) throw new Error(json.error || "API error");
       return json.data;
     }
-
     function toast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.style.display = "block";
       clearTimeout(t._tm); t._tm = setTimeout(() => t.style.display = "none", 2600);
     }
-
     function speak(txt) {
-      if (!voiceOn || !("speechSynthesis" in window)) return;
+      if (!voiceOn() || !("speechSynthesis" in window)) return;
       try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = "id-ID"; speechSynthesis.speak(u); } catch (e) {}
-    }
-    function toggleVoice() {
-      voiceOn = !voiceOn;
-      document.getElementById("btnVoiceScan").textContent = voiceOn ? "🔊" : "🔇";
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedTheme = localStorage.getItem("presensi_theme");
       if (savedTheme) applyTheme(savedTheme);
+      loadScanPrefs();
       setInterval(() => {
         const s = new Date().toLocaleTimeString("id-ID", { hour12: false });
         document.getElementById("hdrClock").textContent = s;
-        document.getElementById("scanClock").textContent = s;
+        document.getElementById("ovClock").textContent = s;
         updateSchedBanner();
       }, 1000);
       setInterval(flushQueue, 6000);
@@ -758,6 +857,7 @@
 
         fillSel("regKelas", cfg.kelasSekolahList, true);
         populateRegSantri();
+        renderRegTable();
         populateRkGroupVals();
         fillSantriSelects();
         selectUnit("Sekolah");
@@ -770,7 +870,6 @@
       el.innerHTML = withAll ? '<option value="Semua">Semua</option>' : "";
       (arr || []).forEach(v => el.add(new Option(v, v)));
     }
-
     function fillSantriSelects() {
       ["rkSantriId", "tzSantri"].forEach(id => {
         const el = document.getElementById(id); if (!el) return;
@@ -784,6 +883,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
       if (tab === "dashrekap") loadDashRekap();
+      if (tab === "daftar") renderRegTable();
       if (tab === "admin" && isAdmin) { renderAdmJadwal(); renderAdmLibur(); loadAdmTakzir(); }
     }
 
@@ -794,8 +894,7 @@
         document.getElementById("btnLock").textContent = "🔒";
         document.getElementById("btnLock").classList.remove("unlocked");
         document.getElementById("tabBtnAdmin").classList.remove("visible");
-        switchTab("scan");
-        toast("Mode Admin dikunci.");
+        switchTab("scan"); toast("Mode Admin dikunci.");
       } else {
         document.getElementById("inpPinModal").value = "";
         document.getElementById("pinModal").classList.add("active");
@@ -806,61 +905,42 @@
       try {
         const res = await api("verifyAdminPin", { pin: document.getElementById("inpPinModal").value });
         if (!res.ok) return toast("PIN salah!");
-        isAdmin = true;
-        closePinModal();
+        isAdmin = true; closePinModal();
         document.getElementById("btnLock").textContent = "🔓";
         document.getElementById("btnLock").classList.add("unlocked");
         document.getElementById("tabBtnAdmin").classList.add("visible");
-        switchTab("admin");
-        toast("Mode Admin aktif.");
+        switchTab("admin"); toast("Mode Admin aktif.");
       } catch (e) { toast(e.message); }
     }
 
-    /* ===== UNIT, JADWAL & LIVE BANNER ===== */
+    /* ===== UNIT & JADWAL ===== */
     function selectUnit(u) {
       currentUnit = u;
       document.querySelectorAll("#unitChips .chip").forEach(c => c.classList.toggle("active", c.dataset.unit === u));
       document.getElementById("wrapTakzirJenis").style.display = u === "Takziran" ? "block" : "none";
-      const btn = document.getElementById("btnOpenScan");
-      btn.className = u === "Takziran" ? "btn-scan-big takzir" : "btn-scan-big";
-      btn.textContent = u === "Takziran" ? "⚠️ MULAI SCAN TAKZIRAN" : "📷 MULAI LIVE SCAN";
-
-      const sel = document.getElementById("scanSesi");
-      sel.innerHTML = "";
+      const sel = document.getElementById("scanSesi"); sel.innerHTML = "";
       const list = cfg.sesiList.filter(s => s.unit === u);
       if (u === "Takziran") sel.add(new Option("Takziran", "Takziran"));
       else list.forEach(s => sel.add(new Option(s.nama, s.nama)));
-      updateSchedBanner();
-      loadLogScan();
+      updateSchedBanner(); loadLogScan();
     }
-
     function getActiveSesiObj() {
       const nm = document.getElementById("scanSesi").value;
       return cfg.sesiList.find(s => s.unit === currentUnit && s.nama === nm);
     }
-
     function updateSchedBanner() {
       const b = document.getElementById("schedBanner");
-      const stLbl = document.getElementById("scanSchedState");
       const s = getActiveSesiObj();
-      if (!s) { b.className = "sched-banner closed"; b.textContent = "Mode: " + currentUnit; return; }
-      const now = new Date();
-      const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      if (!s) { b.className = "sched-banner closed"; b.textContent = "Mode Aktif: " + currentUnit; return; }
+      const hhmm = new Date().toTimeString().substring(0, 5);
       let cls = "closed", label = "Di luar jam presensi";
       if (s.mulai && s.batas && hhmm >= s.mulai && hhmm <= s.batas) { cls = "ok"; label = "🟢 Tepat Waktu"; }
       else if (s.batas && s.selesai && hhmm > s.batas && hhmm <= s.selesai) { cls = "late"; label = "🟡 Lewat Batas Telat"; }
       b.className = "sched-banner " + cls;
-      b.innerHTML = `<span>${label}: <b>${s.nama}</b></span><span>Mulai ${s.mulai} • Telat ${s.batas} • Tutup ${s.selesai}</span>`;
-      if (stLbl) stLbl.textContent = label;
+      b.innerHTML = `<span>${label}: <b>${s.nama}</b></span><span>Mulai ${s.mulai} • Batas Telat ${s.batas} • Tutup ${s.selesai}</span>`;
     }
 
-    /* ===== LIVE SCAN (3 LAYOUT) ===== */
-    function setScanLayout(mode) {
-      const ov = document.getElementById("scanOverlay");
-      ov.classList.remove("mode-split", "mode-compact", "mode-full");
-      ov.classList.add("mode-" + mode);
-    }
-
+    /* ===== AI FACE MODELS & CAMERA ===== */
     async function ensureModels() {
       if (modelsLoaded) return true;
       toast("Memuat model AI wajah...");
@@ -874,36 +954,71 @@
       } catch (e) { toast("Gagal memuat model AI."); return false; }
     }
 
-    async function openScan() {
-      if (!(await ensureModels())) return;
-      document.getElementById("scanTopLabel").textContent = `${currentUnit} • ${document.getElementById("scanSesi").value}`;
-      document.getElementById("scanOverlay").classList.add("active");
-      await startScanStream();
-    }
-
-    async function startScanStream() {
-      stopAllCams(true);
-      const v = document.getElementById("scanVideo");
-      try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 } }, audio: false });
-        v.srcObject = activeStream;
-        scanTimer = setInterval(async () => {
-          if (v.readyState < 2) return;
-          const det = await faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 })).withFaceLandmarks(true).withFaceDescriptor();
-          if (det) matchFace(det.descriptor);
-        }, 650);
-      } catch (e) { toast("Izin kamera ditolak."); }
-    }
-
-    function switchFacing() { facingMode = facingMode === "user" ? "environment" : "user"; startScanStream(); }
-    function closeScan() { stopAllCams(); document.getElementById("scanOverlay").classList.remove("active"); loadLogScan(); }
-    function stopAllCams(keepOv) {
+    function stopAllCams() {
       if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
       if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
-      if (!keepOv) { document.getElementById("scanVideo").srcObject = null; document.getElementById("regVideo").srcObject = null; }
+      document.getElementById("inlineVideo").srcObject = null;
+      document.getElementById("ovVideo").srcObject = null;
+      document.getElementById("ovBgVideo").srcObject = null;
+      document.getElementById("regVideo").srcObject = null;
+      document.getElementById("inlineCamPh").classList.remove("hidden");
+      document.getElementById("inlineBrackets").classList.remove("active");
+      document.getElementById("inlineLaser").classList.remove("active");
+      document.getElementById("regCamPh").classList.remove("hidden");
+      document.getElementById("regBrackets").style.display = "none";
+      document.getElementById("inlineStatus").className = "scan-status-bar idle";
+      document.getElementById("inlineStatusText").textContent = "Kamera mati";
     }
 
-    function matchFace(desc) {
+    async function startInlineScan() {
+      stopAllCams();
+      if (!(await ensureModels())) return;
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 } }, audio: false });
+        const v = document.getElementById("inlineVideo");
+        v.srcObject = activeStream;
+        document.getElementById("inlineCamPh").classList.add("hidden");
+        document.getElementById("inlineBrackets").classList.toggle("active", animOn());
+        document.getElementById("inlineLaser").classList.toggle("active", animOn());
+        document.getElementById("inlineStatus").className = "scan-status-bar";
+        document.getElementById("inlineStatusText").textContent = "Deteksi wajah aktif...";
+        runDetectionLoop(v, false);
+      } catch (e) { toast("Izin kamera ditolak."); }
+    }
+    function switchFacingInline() { facingMode = facingMode === "user" ? "environment" : "user"; startInlineScan(); }
+
+    async function openOverlay(mode) {
+      stopAllCams();
+      if (!(await ensureModels())) return;
+      setOverlayMode(mode);
+      document.getElementById("ovTopLabel").textContent = `${currentUnit} • ${document.getElementById("scanSesi").value}`;
+      document.getElementById("scanOverlay").classList.add("active");
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 } }, audio: false });
+        const v = document.getElementById("ovVideo");
+        v.srcObject = activeStream;
+        document.getElementById("ovBgVideo").srcObject = activeStream;
+        document.getElementById("ovLaser").classList.toggle("active", animOn());
+        runDetectionLoop(v, true);
+      } catch (e) { toast("Izin kamera ditolak."); }
+    }
+    function setOverlayMode(m) {
+      const ov = document.getElementById("scanOverlay");
+      ov.classList.remove("mode-glass", "mode-full");
+      ov.classList.add("mode-" + m);
+    }
+    function switchFacing() { facingMode = facingMode === "user" ? "environment" : "user"; openOverlay(document.getElementById("scanOverlay").classList.contains("mode-full") ? "full" : "glass"); }
+    function closeOverlay() { stopAllCams(); document.getElementById("scanOverlay").classList.remove("active"); loadLogScan(); }
+
+    function runDetectionLoop(videoEl, isOverlay) {
+      scanTimer = setInterval(async () => {
+        if (!videoEl || videoEl.readyState < 2) return;
+        const det = await faceapi.detectSingleFace(videoEl, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 })).withFaceLandmarks(true).withFaceDescriptor();
+        if (det) handleMatch(det.descriptor, det.detection.score, isOverlay);
+      }, 650);
+    }
+
+    function handleMatch(desc, detScore, isOverlay) {
       const th = parseFloat(document.getElementById("rangeTh").value) || 0.45;
       let best = null, minD = 999;
       for (const s of allSantri) {
@@ -912,35 +1027,43 @@
         const dist = Math.sqrt(sum);
         if (dist < minD) { minD = dist; best = s; }
       }
-      const box = document.getElementById("scanResultBox");
       if (!best || minD > th) return;
       const now = Date.now();
       if (cooldown[best.id] && now - cooldown[best.id] < 10000) return;
       cooldown[best.id] = now;
 
+      const matchPct = Math.min(99, Math.max(60, Math.round((1 - minD / 0.85) * 100)));
       const sObj = getActiveSesiObj();
       const hhmm = new Date().toTimeString().substring(0, 5);
       const isLate = sObj && sObj.batas && hhmm > sObj.batas;
       const status = isLate ? "Terlambat" : "Hadir";
       const nm2 = best.nama.split(/\s+/).slice(0, 2).join(" ");
+      const pctText = animOn() ? ` • Cocok ${matchPct}%` : "";
+      const greet = `Terima kasih, ${nm2}! ${status}${pctText}`;
 
-      box.className = "scan-result-box " + (isLate ? "late" : "ok");
-      box.textContent = `✓ ${nm2} (${best.kelasSekolah}) — ${status}`;
-      speak(`${nm2}, ${status}`);
+      if (isOverlay) {
+        document.getElementById("ovResultMsg").textContent = `✓ ${nm2} (${best.kelasSekolah}) — ${status}`;
+        document.getElementById("ovAccText").textContent = animOn() ? `Kecocokan ${matchPct}% • Terima kasih, presensi berhasil!` : "Presensi berhasil!";
+        const win = document.getElementById("ovCamWin");
+        win.classList.add("matched");
+        setTimeout(() => win.classList.remove("matched"), 1500);
+      } else {
+        const bar = document.getElementById("inlineStatus");
+        bar.className = "scan-status-bar " + (isLate ? "late" : "");
+        document.getElementById("inlineStatusText").textContent = greet;
+      }
+      speak(`Terima kasih, ${nm2}, ${status}`);
 
-      const rec = {
+      syncQueue.push({
         type: currentUnit === "Takziran" ? "takziran" : "utama",
         timestamp: new Date().toISOString().replace("T", " ").substring(0, 19),
         tanggal: document.getElementById("scanTanggal").value,
         unit: currentUnit, sesi: document.getElementById("scanSesi").value,
         idSantri: best.id, nama: best.nama, asrama: best.asrama,
         kelasSekolah: best.kelasSekolah, kamar: best.kamar, kelasDiniyah: best.kelasDiniyah,
-        jenis: document.getElementById("inpJenisTakziran").value, status, deviceId: "HP"
-      };
-      syncQueue.push(rec);
-      scannedFeed.unshift(`${nm2} (${hhmm})`);
-      document.getElementById("scanMiniFeed").innerHTML = scannedFeed.slice(0, 6).map(x => `<span class="chip active" style="padding:3px 7px;font-size:0.68rem;">${x}</span>`).join("");
-      document.getElementById("queueInfo").textContent = "Antrean: " + syncQueue.length;
+        jenis: document.getElementById("inpJenisTakziran").value, status, deviceId: "WEB"
+      });
+      document.getElementById("queueInfo").textContent = "Antrean offline: " + syncQueue.length;
     }
 
     async function flushQueue() {
@@ -952,7 +1075,7 @@
         if (u.length) await api("savePresensiBatch", { records: u });
         if (t.length) await api("saveTakziranLogBatch", { records: t });
       } catch (e) { syncQueue = batch.concat(syncQueue); }
-      document.getElementById("queueInfo").textContent = "Antrean: " + syncQueue.length;
+      document.getElementById("queueInfo").textContent = "Antrean offline: " + syncQueue.length;
     }
 
     async function loadLogScan() {
@@ -960,11 +1083,11 @@
         const logs = await api("getLogHarian", { tanggal: document.getElementById("scanTanggal").value, unit: currentUnit, sesi: document.getElementById("scanSesi").value });
         document.getElementById("tbodyScanLog").innerHTML = logs.length
           ? logs.map((l, i) => `<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;">${l.nama}</td><td>${l.kelasSekolah}</td><td class="${l.status==='Hadir'?'st-h':'st-a'}">${l.status}</td></tr>`).join("")
-          : '<tr><td colspan="4" style="color:var(--muted);">Belum ada scan.</td></tr>';
+          : '<tr><td colspan="4" style="color:var(--muted);padding:16px;">Belum ada scan untuk sesi ini.</td></tr>';
       } catch (e) {}
     }
 
-    /* ===== DASHBOARD & REKAP ===== */
+    /* ===== DASHBOARD & REKAP (DENGAN LOGIKA ANTI-ALPHA) ===== */
     function applyDashToggles() {
       document.getElementById("secKpi").style.display = document.getElementById("tgKpi").checked ? "grid" : "none";
       document.getElementById("secGrafik").style.display = document.getElementById("tgGrafik").checked ? "grid" : "none";
@@ -989,6 +1112,13 @@
       fillSel("rkGroupVal", arr, true);
     }
 
+    function dayHasAnyLog(m, tanggal) {
+      for (const id of Object.keys(m.matrix || {})) {
+        if (m.matrix[id] && m.matrix[id][tanggal]) return true;
+      }
+      return false;
+    }
+
     async function loadDashRekap() {
       const unit = document.getElementById("rkUnit").value;
       const mode = document.getElementById("rkMode").value;
@@ -996,11 +1126,12 @@
       const sesi = document.getElementById("rkSesi").value;
       const groupType = document.getElementById("rkGroupType").value;
       const groupVal = document.getElementById("rkGroupVal").value;
+      const antiAlpha = document.getElementById("chkAntiAlpha").checked;
+      const todayStr = cfg.currentTanggal || new Date().toISOString().substring(0, 10);
       document.getElementById("printSub").textContent = `Unit: ${unit} | Bulan: ${bulan} | Kelompok: ${groupVal}`;
 
-      // Update KPI & Grafik
       try {
-        const d = await api("getDashboardLive", { tanggal: cfg.currentTanggal, unit, sesi });
+        const d = await api("getDashboardLive", { tanggal: todayStr, unit, sesi });
         document.getElementById("kpiHadir").textContent = `${d.totalHadir} / ${d.totalSantri}`;
         document.getElementById("kpiPutra").textContent = `${d.putra.hadir} / ${d.putra.total}`;
         document.getElementById("kpiPutri").textContent = `${d.putri.hadir} / ${d.putri.total}`;
@@ -1010,11 +1141,10 @@
           return `<div class="prog-item"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>${k.label}</span><span>${k.hadir}/${k.total} (${pct}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
         }).join("");
         document.getElementById("dashFeedBox").innerHTML = d.recent.length
-          ? d.recent.map(r => `<span class="chip active" style="padding:3px 7px;font-size:0.7rem;">✓ ${r.nama.split(' ')[0]} (${r.sesi})</span>`).join("")
+          ? d.recent.map(r => `<span class="chip active" style="padding:3px 8px;font-size:0.7rem;">✓ ${r.nama.split(' ')[0]} (${r.sesi})</span>`).join("")
           : "Belum ada scan masuk.";
       } catch (e) {}
 
-      // Update Tabel Rekap
       try {
         if (mode === "matriks") {
           const m = await api("getRekapMatriksBulanan", { bulan, unit, sesi, groupType, groupVal });
@@ -1025,11 +1155,17 @@
             let h = 0, sk = 0, iz = 0, al = 0, eff = 0;
             const tds = m.days.map(x => {
               if (x.isLibur) return `<td class="td-libur">L</td>`;
+              const rawSt = m.matrix[s.id] && m.matrix[s.id][x.tanggal];
+              if (!rawSt) {
+                if (antiAlpha && (x.tanggal > todayStr || !dayHasAnyLog(m, x.tanggal))) {
+                  return `<td class="st-n">-</td>`;
+                }
+                eff++; al++; return `<td class="st-a">A</td>`;
+              }
               eff++;
-              const st = (m.matrix[s.id] && m.matrix[s.id][x.tanggal]) || "Alpha";
-              if (st === "Hadir" || st === "Terlambat") { h++; return `<td class="st-h">•</td>`; }
-              if (st === "Sakit") { sk++; return `<td class="st-s">S</td>`; }
-              if (st === "Izin") { iz++; return `<td class="st-i">I</td>`; }
+              if (rawSt === "Hadir" || rawSt === "Terlambat") { h++; return `<td class="st-h">•</td>`; }
+              if (rawSt === "Sakit") { sk++; return `<td class="st-s">S</td>`; }
+              if (rawSt === "Izin") { iz++; return `<td class="st-i">I</td>`; }
               al++; return `<td class="st-a">A</td>`;
             }).join("");
             const pct = eff ? Math.round((h / eff) * 100) : 0;
@@ -1050,10 +1186,12 @@
       } catch (e) { toast(e.message); }
     }
 
-    /* ===== EXPORT EXCEL RAPI & BERWARNA (EXCELJS) ===== */
+    /* ===== EXPORT EXCEL (EXCELJS) ===== */
     async function exportExcelMatriks() {
       if (!lastMatriks || typeof ExcelJS === "undefined") return toast("Tampilkan rekap Matriks Bulanan dulu.");
       const m = lastMatriks;
+      const antiAlpha = document.getElementById("chkAntiAlpha").checked;
+      const todayStr = cfg.currentTanggal || new Date().toISOString().substring(0, 10);
       const wb = new ExcelJS.Workbook();
       const ws = wb.addWorksheet("Rekap Presensi");
 
@@ -1072,11 +1210,15 @@
         const vals = [idx + 1, s.nama];
         m.days.forEach(x => {
           if (x.isLibur) { vals.push("L"); return; }
+          const rawSt = m.matrix[s.id] && m.matrix[s.id][x.tanggal];
+          if (!rawSt) {
+            if (antiAlpha && (x.tanggal > todayStr || !dayHasAnyLog(m, x.tanggal))) { vals.push("-"); return; }
+            eff++; al++; vals.push("A"); return;
+          }
           eff++;
-          const st = (m.matrix[s.id] && m.matrix[s.id][x.tanggal]) || "Alpha";
-          if (st === "Hadir" || st === "Terlambat") { h++; vals.push("•"); }
-          else if (st === "Sakit") { sk++; vals.push("S"); }
-          else if (st === "Izin") { iz++; vals.push("I"); }
+          if (rawSt === "Hadir" || rawSt === "Terlambat") { h++; vals.push("•"); }
+          else if (rawSt === "Sakit") { sk++; vals.push("S"); }
+          else if (rawSt === "Izin") { iz++; vals.push("I"); }
           else { al++; vals.push("A"); }
         });
         vals.push(h, sk, iz, al, (eff ? Math.round((h / eff) * 100) : 0) + "%");
@@ -1098,31 +1240,73 @@
       a.click();
     }
 
-    /* ===== DAFTAR WAJAH (PUBLIK + AKURASI %) ===== */
+    /* ===== DAFTAR WAJAH (2 KOLOM & REKAP SUDAH/BELUM) ===== */
+    function setRegFilter(f, btn) {
+      regFilter = f;
+      document.querySelectorAll("[data-rf]").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderRegTable();
+    }
     function populateRegSantri() {
       const k = document.getElementById("regKelas").value;
       const el = document.getElementById("regSantri"); el.innerHTML = "";
       allSantri.filter(s => k === "Semua" || s.kelasSekolah === k).forEach(s => {
         el.add(new Option(`${s.hasEmbedding ? "✅ " : "⚠️ "}${s.nama} (${s.kelasSekolah})`, s.id));
       });
+      renderRegTable();
+    }
+    function renderRegTable() {
+      const q = (document.getElementById("regSearch").value || "").toLowerCase();
+      const k = document.getElementById("regKelas").value;
+      const total = allSantri.length;
+      const done = allSantri.filter(s => s.hasEmbedding).length;
+      document.getElementById("regTotalBadge").textContent = total + " Santri";
+      document.getElementById("regStatTotal").textContent = total;
+      document.getElementById("regStatDone").textContent = done;
+      document.getElementById("regStatMiss").textContent = total - done;
+
+      const list = allSantri.filter(s => {
+        if (k !== "Semua" && s.kelasSekolah !== k) return false;
+        if (regFilter === "done" && !s.hasEmbedding) return false;
+        if (regFilter === "miss" && s.hasEmbedding) return false;
+        if (q && !s.nama.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("tbodyRegList").innerHTML = list.map((s, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td style="text-align:left;font-weight:700;"><span class="avatar-circle">${(s.nama||'S')[0].toUpperCase()}</span>${s.nama}</td>
+          <td>${s.kelasSekolah || '-'}</td>
+          <td class="${s.hasEmbedding?'st-h':'st-a'}">${s.hasEmbedding?'✅ Sudah':'⚠️ Belum'}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="pickForReg('${s.id}')">${s.hasEmbedding?'Ulang':'Rekam'}</button></td>
+        </tr>`).join("") || '<tr><td colspan="5" style="color:var(--muted);padding:16px;">Tidak ada data cocok.</td></tr>';
+    }
+    function pickForReg(id) {
+      document.getElementById("regSantri").value = id;
+      startRegCamera();
     }
     async function startRegCamera() {
       stopAllCams();
       if (!(await ensureModels())) return;
-      activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 480 } }, audio: false });
-      document.getElementById("regVideo").srcObject = activeStream;
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 480 } }, audio: false });
+        document.getElementById("regVideo").srcObject = activeStream;
+        document.getElementById("regCamPh").classList.add("hidden");
+        document.getElementById("regBrackets").style.display = "block";
+      } catch (e) { toast("Izin kamera ditolak."); }
     }
     async function captureRegFace() {
       const v = document.getElementById("regVideo");
       if (!v.srcObject) return toast("Nyalakan kamera dulu.");
       const det = await faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 })).withFaceLandmarks(true).withFaceDescriptor();
-      const badge = document.getElementById("regAccBadge");
-      if (!det) { badge.textContent = "Wajah tidak terdeteksi"; badge.style.background = "#fee2e2"; return; }
+      const bar = document.getElementById("regStatusBar");
+      if (!det) { bar.className = "scan-status-bar late"; bar.textContent = "Wajah tidak terdeteksi. Coba perbaiki cahaya."; return; }
       const pct = Math.min(99, Math.round(det.detection.score * 100));
       pendingFaceDesc = Array.from(det.descriptor);
-      badge.textContent = `Akurasi Deteksi: ${pct}%`;
-      badge.style.background = pct >= 85 ? "#dcfce7" : "#fef3c7";
+      bar.className = "scan-status-bar";
+      bar.textContent = `✓ Wajah Terbaca — Akurasi: ${pct}% (Siap Disimpan)`;
       document.getElementById("btnSaveFace").disabled = false;
+      speak(`Wajah terbaca, akurasi ${pct} persen`);
     }
     async function saveRegFace() {
       const id = document.getElementById("regSantri").value;
@@ -1132,10 +1316,11 @@
         toast(res.message);
         const s = allSantri.find(x => x.id === id); if (s) { s.hasEmbedding = true; s.embedding = pendingFaceDesc; }
         populateRegSantri(); document.getElementById("btnSaveFace").disabled = true;
+        document.getElementById("faceReadyInfo").textContent = "Wajah aktif: " + allSantri.filter(x => x.hasEmbedding).length;
       } catch (e) { toast(e.message); }
     }
 
-    /* ===== ADMIN SUB-MENU ===== */
+    /* ===== ADMIN ===== */
     function openAdminSec(id, btn) {
       document.querySelectorAll(".admin-sec").forEach(s => s.classList.remove("active"));
       document.getElementById("adm-" + id).classList.add("active");
@@ -1209,7 +1394,7 @@
     }
     function renderAdmLibur() {
       document.getElementById("admLiburList").innerHTML = (cfg.liburList || []).map(l =>
-        `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);"><span><b>${l.tanggal}</b> [${l.unit}] - ${l.keterangan}</span><button class="btn btn-red btn-sm" onclick="delLibur('${l.tanggal}','${l.unit}')">Hapus</button></div>`).join("") || "Belum ada libur khusus.";
+        `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);"><span><b>${l.tanggal}</b> [${l.unit}] - ${l.keterangan}</span><button class="btn btn-red btn-sm" onclick="delLibur('${l.tanggal}','${l.unit}')">Hapus</button></div>`).join("") || "Belum ada libur khusus.";
     }
     async function delLibur(t, u) {
       await api("deleteLibur", { tanggal: t, unit: u });
@@ -1218,7 +1403,7 @@
     async function loadAdmTakzir() {
       const list = await api("getTakziranList");
       document.getElementById("admTakzirList").innerHTML = list.map(t =>
-        `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);"><span><b>${t.nama}</b> - ${t.jenis}</span><button class="btn btn-sm" onclick="doneTakzir('${t.idSantri}')">Selesai</button></div>`).join("") || "Tidak ada santri takziran.";
+        `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);"><span><b>${t.nama}</b> - ${t.jenis}</span><button class="btn btn-sm" onclick="doneTakzir('${t.idSantri}')">Selesai</button></div>`).join("") || "Tidak ada santri takziran.";
     }
     async function addTakzir() {
       const id = document.getElementById("tzSantri").value;
