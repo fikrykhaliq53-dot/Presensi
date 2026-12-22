@@ -1,741 +1,660 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="emerald">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Presensi Wajah Cerdas Santri</title>
+  <title>Presensi Afaada</title>
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
-    :root {
+    /* ===== 3 TEMA: EMERALD (DEFAULT), INDIGO, DARK ===== */
+    :root, [data-theme="emerald"] {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --accent: #0f172a;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #d1fae5;
+      --text: #0f172a;
+      --muted: #64748b;
+      --th-bg: #0f172a;
+      --th-text: #ffffff;
+      --libur-bg: #fee2e2;
+      --libur-text: #dc2626;
+      --libur-th: #be123c;
+    }
+    [data-theme="indigo"] {
       --primary: #2563eb;
-      --purple: #7c3aed;
-      --green: #16a34a;
-      --red: #dc2626;
-      --amber: #d97706;
-      --orange: #ea580c;
-      --dark: #0f172a;
-      --slate: #1e293b;
+      --primary-dark: #1d4ed8;
+      --accent: #1e293b;
       --bg: #f1f5f9;
       --card: #ffffff;
+      --surface: #f8fafc;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
+      --th-bg: #0f172a;
+      --th-text: #ffffff;
+      --libur-bg: #fff1f2;
+      --libur-text: #e11d48;
+      --libur-th: #be123c;
+    }
+    [data-theme="dark"] {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1f2937;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --th-bg: #020617;
+      --th-text: #f8fafc;
+      --libur-bg: #3f1d2e;
+      --libur-text: #fda4af;
+      --libur-th: #9f1239;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
+      width: 100%; max-width: 100%; overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.4;
-      padding-bottom: 32px;
+      background: var(--bg); color: var(--text); line-height: 1.4; padding-bottom: 30px;
     }
 
-    /* ===== TOP HEADER & NETWORK BADGE ===== */
+    /* ===== HEADER ===== */
     .header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: sticky; top: 0; z-index: 40;
     }
-    .header-left h1 { font-size: 0.98rem; color: var(--primary); line-height: 1.2; }
-    .header-left p { font-size: 0.68rem; color: var(--muted); }
-    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .brand h1 { font-size: 1.02rem; color: var(--primary); font-weight: 800; line-height: 1.15; }
+    .brand p { font-size: 0.68rem; color: var(--muted); }
+    .hdr-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
+    .live-clock-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+      font-variant-numeric: tabular-nums; color: var(--text);
+    }
     .net-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 7px; border-radius: 999px; font-size: 0.66rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface);
     }
-    .net-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-    .net-ok { background: #ecfdf5; color: #15803d; border-color: #bbf7d0; }
-    .net-ok .net-dot { background: #16a34a; }
+    .net-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+    .net-ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .net-ok .net-dot { background: #10b981; }
     .net-slow { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .net-slow .net-dot { background: #d97706; }
+    .net-slow .net-dot { background: #f59e0b; }
     .net-off { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
-    .net-off .net-dot { background: #dc2626; }
+    .net-off .net-dot { background: #ef4444; }
 
-    .admin-btn {
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
+    .icon-btn {
+      padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .admin-btn.unlocked { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .icon-btn.unlocked { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 6px; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 8px; }
 
-    /* ===== NAV TABS ===== */
+    /* ===== NAV TABS (ADMIN TERSEMBUNYI SEBELUM LOGIN) ===== */
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--card);
-      border-radius: 10px 10px 0 0;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-top: none;
-      margin-top: 6px;
+      display: flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px 10px 0 0; overflow: hidden; margin-top: 8px;
     }
     .tab-btn {
-      padding: 9px 2px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
+      flex: 1; padding: 10px 4px; font-size: 0.72rem; font-weight: 700;
+      color: var(--muted); background: transparent; border: none; border-bottom: 3px solid transparent;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #f8fafc; }
-    .tab-btn.active[data-tab="rekap"] { color: var(--purple); border-bottom-color: var(--purple); }
-    .tab-btn.active[data-tab="dashboard"] { color: #0f172a; border-bottom-color: #0f172a; }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--surface); }
+    #tabBtnAdmin { display: none; }
+    #tabBtnAdmin.visible { display: flex; }
 
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0 0 10px 10px;
-      padding: 10px;
-      display: none;
-      width: 100%;
+      background: var(--card); border: 1px solid var(--border); border-top: none;
+      border-radius: 0 0 10px 10px; padding: 12px; display: none; width: 100%;
     }
     .panel.active { display: block; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; }
     @media (min-width: 820px) {
-      .grid-2 { grid-template-columns: 370px 1fr; align-items: start; }
-      .tab-btn { flex-direction: row; font-size: 0.86rem; gap: 6px; padding: 12px 10px; }
-      .container { padding: 0 12px; }
-      .panel { padding: 14px; }
+      .tab-btn { flex-direction: row; justify-content: center; font-size: 0.86rem; gap: 6px; padding: 12px; }
+      .grid-2 { display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: start; }
+    }
+    @media (max-width: 819px) {
+      .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     }
 
-    /* ===== COLLAPSIBLE POS SETTINGS ===== */
-    .pos-toggle {
-      width: 100%;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
+    /* ===== SCHEDULE LIVE BANNER ===== */
+    .sched-banner {
+      padding: 8px 11px; border-radius: 10px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface);
     }
-    .pos-drawer {
-      display: none;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      padding: 10px;
-      margin-top: -6px;
-      margin-bottom: 10px;
-    }
-    .pos-drawer.open { display: block; }
-
-    /* ===== BIG LIVE SCAN BUTTON ===== */
-    .btn-scan-big {
-      width: 100%;
-      padding: 18px 14px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 6px 16px rgba(37,99,235,0.28);
-      margin-top: 10px;
-    }
-    .btn-scan-big.takzir {
-      background: linear-gradient(135deg, #ea580c, #c2410c);
-      box-shadow: 0 6px 16px rgba(234,88,12,0.28);
-    }
-    .btn-scan-big:active { transform: scale(0.98); }
-
-    /* ===== FULLSCREEN LIVE SCANNER ===== */
-    #fullscreenScanner {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      background: #000;
-      z-index: 900;
-      overflow: hidden;
-    }
-    #fullscreenScanner.active { display: block; }
-    #fsVideo {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-    }
-    .fs-frame {
-      position: absolute;
-      top: 46%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(68vw, 270px);
-      height: min(82vw, 330px);
-      border: 2px solid rgba(255,255,255,0.7);
-      border-radius: 28px;
-      box-shadow: 0 0 0 9999px rgba(0,0,0,0.26);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .fs-frame.takzir { border-color: #fb923c; }
-    .fs-top {
-      position: absolute; top: 0; left: 0; right: 0;
-      padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      z-index: 5;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
-    }
-    .fs-pill {
-      background: rgba(15,23,42,0.58);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .fs-icon-btn {
-      background: rgba(15,23,42,0.62);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .fs-bottom {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 12px 12px calc(env(safe-area-inset-bottom, 12px) + 12px);
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      z-index: 5;
-      background: linear-gradient(to top, rgba(0,0,0,0.68), transparent);
-    }
-    .fs-status {
-      width: 100%; max-width: 420px;
-      background: rgba(15,23,42,0.72);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 14px;
-      padding: 10px 12px;
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-    .fs-status.ok { background: rgba(22,163,74,0.88); border-color: rgba(187,247,208,0.7); }
-    .fs-status.warn { background: rgba(217,119,6,0.85); border-color: rgba(253,230,138,0.7); }
-    .fs-actions { display: flex; gap: 6px; width: 100%; max-width: 420px; }
-    .fs-actions button {
-      flex: 1; padding: 9px 6px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(8px);
-      color: #fff; font-size: 0.74rem; font-weight: 700; cursor: pointer;
-    }
+    .sched-banner.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .sched-banner.late { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .sched-banner.closed { background: var(--surface); color: var(--muted); }
 
     /* ===== FORMS & BUTTONS ===== */
     .form-group { margin-top: 8px; }
-    label.small-lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
-    input[type="text"], input[type="date"], input[type="time"], input[type="password"], select {
-      width: 100%; min-width: 0; padding: 9px 10px; font-size: 0.86rem;
-      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--text);
+    label.lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    input[type="text"], input[type="date"], input[type="month"], input[type="time"], input[type="password"], select {
+      width: 100%; min-width: 0; padding: 9px 10px; font-size: 0.84rem;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text);
     }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      width: 100%; padding: 10px 10px; border: none; border-radius: 8px;
-      font-size: 0.84rem; font-weight: 700; cursor: pointer; color: #fff; background: var(--primary);
+      padding: 10px 12px; border: none; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      color: #fff; background: var(--primary); width: 100%;
     }
+    .btn:hover { background: var(--primary-dark); }
     .btn-dark { background: #1e293b; }
-    .btn-amber { background: var(--amber); color: #fff; }
-    .btn-green { background: var(--green); }
-    .btn-purple { background: var(--purple); }
-    .btn-red { background: var(--red); }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
-    .btn-sm { padding: 7px 9px; font-size: 0.74rem; width: auto; }
+    .btn-blue { background: #2563eb; }
+    .btn-amber { background: #d97706; }
+    .btn-red { background: #dc2626; }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 9px; font-size: 0.73rem; width: auto; }
     .btn-group { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
     .chip-group { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .chip {
-      padding: 6px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-      border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer;
+      padding: 6px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
     }
-    .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .chip.primary-active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .switch-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 10px; background: #fff; border: 1px solid var(--border);
-      border-radius: 8px; margin-top: 8px; font-size: 0.8rem; font-weight: 700;
+    .btn-scan-big {
+      width: 100%; padding: 16px; font-size: 1.08rem; font-weight: 800;
+      border: none; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; cursor: pointer; margin-top: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.16);
     }
+    .btn-scan-big.takzir { background: linear-gradient(135deg, #ea580c, #c2410c); }
 
-    .slider-card {
-      margin-top: 8px; padding: 9px 10px; background: #f8fafc;
-      border: 1px solid var(--border); border-radius: 10px; width: 100%;
+    /* ===== 3 MODE LIVE SCAN OVERLAY ===== */
+    #scanOverlay {
+      display: none; position: fixed; inset: 0; z-index: 900; background: var(--bg);
+      flex-direction: column; overflow: hidden;
     }
-    .slider-header { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; margin-bottom: 4px; }
-    .slider-card input[type="range"] { width: 100%; }
-    .slider-hint { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); }
-
-    .status-box {
-      margin-top: 8px; padding: 9px; border-radius: 8px; font-size: 0.8rem;
-      font-weight: 700; text-align: center; background: #ecfdf5; color: #15803d; border: 1px solid #bbf7d0;
-    }
-    .status-box.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .status-box.err { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
-
-    .sync-bar {
-      font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between;
-      align-items: center; gap: 6px; margin-top: 8px; padding: 6px 8px;
-      background: #f8fafc; border-radius: 8px; border: 1px solid var(--border);
+    #scanOverlay.active { display: flex; }
+    #scanOverlay.mode-full { background: #000; }
+    #scanOverlay.mode-full .scan-body { position: relative; flex: 1; display: block; }
+    #scanOverlay.mode-full .scan-cam-wrap { position: absolute; inset: 0; border-radius: 0; height: 100%; }
+    #scanOverlay.mode-full .scan-info-wrap {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+      background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
+      color: #fff; border: none; padding: 14px;
     }
 
-    /* ===== TABLES ===== */
+    .scan-top {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; z-index: 10;
+    }
+    .scan-body { flex: 1; display: grid; grid-template-rows: 54% 46%; gap: 8px; padding: 8px; overflow: hidden; }
+    @media (min-width: 820px) {
+      .scan-body { grid-template-rows: 1fr; grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .scan-cam-wrap {
+      position: relative; background: #0f172a; border-radius: 16px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .scan-cam-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .scan-frame {
+      position: absolute; width: min(56%, 240px); height: min(74%, 280px);
+      border: 2px solid rgba(255,255,255,0.75); border-radius: 26px; pointer-events: none;
+    }
+
+    #scanOverlay.mode-compact .scan-body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #scanOverlay.mode-compact .scan-cam-wrap {
+      width: min(76vw, 290px); height: min(76vw, 290px); border-radius: 50%;
+      border: 4px solid var(--primary); box-shadow: 0 0 24px rgba(16,185,129,0.35);
+    }
+    #scanOverlay.mode-compact .scan-info-wrap { width: 100%; max-width: 440px; flex: 0; }
+
+    .scan-info-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+    }
+    .scan-result-box {
+      padding: 10px; border-radius: 10px; text-align: center; font-weight: 800; font-size: 0.92rem;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .scan-result-box.ok { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .scan-result-box.late { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+    /* ===== DASHBOARD & REKAP TOGGLE ===== */
+    .toggle-bar {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px;
+      padding: 7px 9px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      align-items: center; font-size: 0.72rem; font-weight: 700;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .kpi-card .k-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi-card .k-val { font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
+
+    .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 7px; margin-bottom: 10px; }
+    .prog-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; }
+    .bar-bg { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    /* ===== TABEL MATRIKS BULANAN (MIRIP CONTOH GAMBAR) ===== */
     .table-wrap {
       width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; max-height: 460px;
+      border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; max-height: 560px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 360px; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { background: #f1f5f9; color: #475569; font-weight: 700; position: sticky; top: 0; z-index: 3; }
-    td.sticky-col, th.sticky-col { position: sticky; left: 0; background: #fff; z-index: 2; box-shadow: 1px 0 0 var(--border); }
-    th.sticky-col { background: #f1f5f9; z-index: 4; }
+    table.matriks { width: 100%; border-collapse: collapse; font-size: 0.76rem; min-width: 680px; }
+    table.matriks th, table.matriks td {
+      padding: 6px 5px; border: 1px solid var(--border); text-align: center; white-space: nowrap;
+    }
+    table.matriks th { background: var(--th-bg); color: var(--th-text); font-weight: 700; position: sticky; top: 0; z-index: 3; }
+    table.matriks th.th-libur { background: var(--libur-th) !important; color: #fff !important; }
+    table.matriks td.td-libur { background: var(--libur-bg) !important; color: var(--libur-text) !important; font-weight: 700; }
+    table.matriks td.sticky-no, table.matriks th.sticky-no { position: sticky; left: 0; z-index: 2; width: 34px; }
+    table.matriks td.sticky-nama, table.matriks th.sticky-nama { position: sticky; left: 34px; z-index: 2; text-align: left; font-weight: 700; min-width: 165px; }
+    table.matriks td.sticky-no, table.matriks td.sticky-nama { background: var(--card); }
+    table.matriks th.sticky-no, table.matriks th.sticky-nama { z-index: 4; }
+    .st-h { color: #16a34a; font-weight: 800; }
+    .st-s { color: #be123c; font-weight: 800; }
+    .st-i { color: #2563eb; font-weight: 800; background: #eff6ff; font-weight: 800; }
+    .st-a { color: #b45309; font-weight: 800; }
 
-    .badge { padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; }
-    .b-h { background: #dcfce7; color: #166534; }
-    .b-a { background: #fee2e2; color: #991b1b; }
-    .b-b { background: #ffedd5; color: #9a3412; }
-    .b-s { background: #dbeafe; color: #1e40af; }
-    .b-i { background: #fef9c3; color: #854d0e; }
-    .pill-kelas { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 0.7rem; font-weight: 700; }
+    /* ===== REGISTER WAJAH ===== */
+    .cam-reg {
+      position: relative; width: 100%; max-width: 380px; aspect-ratio: 4/3;
+      background: #0f172a; border-radius: 14px; overflow: hidden; margin: 8px auto;
+      display: flex; align-items: center; justify-content: center; color: #cbd5e1;
+    }
+    .cam-reg video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .acc-badge {
+      padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem;
+      display: inline-block; margin-top: 6px;
+    }
 
-    .kelas-group { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; background: #fff; }
-    .kelas-header {
-      width: 100%; background: #f8fafc; border: none; padding: 10px 11px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.84rem; font-weight: 700; cursor: pointer;
-    }
-    .kelas-body { display: none; border-top: 1px solid var(--border); overflow-x: auto; }
-    .kelas-group.open .kelas-body { display: block; }
+    /* ===== ADMIN SUB-TABS ===== */
+    .admin-subtabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .admin-sec { display: none; }
+    .admin-sec.active { display: block; }
 
-    .cam-box {
-      position: relative; width: 100%; aspect-ratio: 4/3; background: var(--slate);
-      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; color: #cbd5e1; text-align: center; padding: 10px;
-    }
-    .cam-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-
-    /* ===== DASHBOARD MONITOR ===== */
-    .dash-wrap {
-      background: linear-gradient(145deg, #0f172a, #1e293b);
-      color: #f8fafc;
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .dash-wrap.fullscreen {
-      position: fixed; inset: 0; z-index: 1000; border-radius: 0; overflow-y: auto; padding: 20px;
-    }
-    .dash-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .dash-clock { font-size: 2rem; font-weight: 800; color: #38bdf8; line-height: 1; }
-    .dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .d-card {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .d-card .lbl { font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
-    .d-card .val { font-size: 1.7rem; font-weight: 800; margin-top: 2px; }
-    .d-prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
-    .d-kelas { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.08); }
-    .bar-bg { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #38bdf8); border-radius: 999px; }
-    .dash-feed { margin-top: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; }
-
-    /* ===== PRINT COLORFUL REPORT ===== */
+    /* ===== PRINT ===== */
     .print-only { display: none; }
-    .sum-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
-    .s-card { border-radius: 8px; padding: 8px; text-align: center; font-weight: 700; }
-    .s-card .num { font-size: 1.2rem; display: block; }
-
     @media print {
-      body { background: #fff !important; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .header, .tabs, .no-print, #fullscreenScanner, #toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .header, .tabs, .no-print, #scanOverlay, #toast { display: none !important; }
       .panel { display: none !important; border: none !important; padding: 0 !important; }
-      #panel-rekap { display: block !important; }
+      #panel-dashrekap { display: block !important; }
       .print-only { display: block !important; }
-      .table-wrap { max-height: none !important; overflow: visible !important; border: 1px solid #94a3b8; }
-      table { min-width: 100% !important; font-size: 0.72rem; }
-      th { background: #1e3a8a !important; color: #fff !important; }
-      td.sticky-col, th.sticky-col { position: static !important; box-shadow: none !important; }
+      .table-wrap { max-height: none !important; overflow: visible !important; }
+      table.matriks td.sticky-no, table.matriks th.sticky-no, table.matriks td.sticky-nama, table.matriks th.sticky-nama { position: static !important; }
     }
 
+    /* ===== MODAL & TOAST ===== */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 1100; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.active { display: flex; }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 340px; text-align: center;
+    }
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700; z-index: 1300; display: none;
-      max-width: 92vw; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      font-size: 0.8rem; font-weight: 700; z-index: 1400; display: none; max-width: 92vw; text-align: center;
     }
     .hidden-input { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- ==================== FULLSCREEN LIVE SCANNER ==================== -->
-  <div id="fullscreenScanner">
-    <video id="fsVideo" autoplay playsinline muted></video>
-    <div class="fs-frame" id="fsFrame"></div>
-    <div class="fs-top">
-      <div class="fs-pill" id="fsInfoPill">Putra &bull; Subuh</div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <div class="net-badge net-ok" id="fsNetBadge"><span class="net-dot"></span><span id="fsNetText">OK</span></div>
-        <button class="fs-icon-btn" onclick="toggleVoice()" id="btnVoiceToggle">🔊</button>
-        <button class="fs-icon-btn" onclick="closeFullscreenScanner()">✕ Tutup</button>
-      </div>
+  <!-- ==================== HEADER ==================== -->
+  <div class="header no-print">
+    <div class="brand">
+      <h1 id="hdrTitle">Presensi Afaada</h1>
+      <p id="hdrSubtitle">Sekolah • Pesantren • Diniyah</p>
     </div>
-    <div class="fs-bottom">
-      <div class="fs-status" id="fsStatus">Mengarahkan kamera ke wajah santri...</div>
-      <div class="fs-actions">
-        <button onclick="switchFacingMode()">🔄 Putar Kamera</button>
-        <button onclick="closeFullscreenScanner()">📋 Log (<span id="fsSyncCount">0</span>)</button>
+    <div class="hdr-right">
+      <span class="live-clock-pill" id="hdrClock">00:00:00</span>
+      <span class="net-badge" id="netBadge"><span class="net-dot"></span><span id="netText">Cek</span></span>
+      <button class="icon-btn" onclick="cycleTheme()" title="Ganti Tema">🎨</button>
+      <button class="icon-btn" id="btnLock" onclick="onLockClick()" title="Mode Admin">🔒</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PIN ADMIN ==================== -->
+  <div class="modal-bg" id="pinModal">
+    <div class="modal-box">
+      <div style="font-size:2rem;">🔐</div>
+      <h3 style="margin:6px 0;">Login Admin</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Masukkan PIN untuk membuka menu Admin.</p>
+      <input type="password" id="inpPinModal" placeholder="PIN Admin (default: 1234)" style="text-align:center;" onkeydown="if(event.key==='Enter')submitPin()">
+      <div class="btn-group" style="margin-top:10px;">
+        <button class="btn" style="flex:1;" onclick="submitPin()">Masuk</button>
+        <button class="btn btn-outline btn-sm" onclick="closePinModal()">Batal</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== HEADER ==================== -->
-  <div class="header no-print">
-    <div class="header-left">
-      <h1>📱 Presensi Wajah</h1>
-      <p>Live Kamera + Dashboard + Admin</p>
+  <!-- ==================== OVERLAY LIVE SCAN (3 MODE) ==================== -->
+  <div id="scanOverlay" class="mode-split">
+    <div class="scan-top">
+      <div style="font-size:0.78rem;font-weight:800;" id="scanTopLabel">Sekolah • Apel Sekolah</div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="icon-btn" onclick="setScanLayout('split')" title="Split HP">Split</button>
+        <button class="icon-btn" onclick="setScanLayout('compact')" title="Compact">Bulat</button>
+        <button class="icon-btn" onclick="setScanLayout('full')" title="Full Kamera">Full</button>
+        <button class="icon-btn" onclick="switchFacing()">🔄</button>
+        <button class="icon-btn" onclick="toggleVoice()" id="btnVoiceScan">🔊</button>
+        <button class="icon-btn" onclick="closeScan()">✕</button>
+      </div>
     </div>
-    <div class="header-right">
-      <div class="net-badge" id="netBadge"><span class="net-dot"></span><span id="netText">Cek...</span></div>
-      <button class="admin-btn" id="btnAdminToggle" onclick="toggleAdminMode()">🔒 Admin</button>
+    <div class="scan-body">
+      <div class="scan-cam-wrap">
+        <video id="scanVideo" autoplay playsinline muted></video>
+        <div class="scan-frame"></div>
+      </div>
+      <div class="scan-info-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:700;">
+          <span id="scanClock" style="font-size:1.1rem;font-weight:800;color:var(--primary);">00:00:00</span>
+          <span id="scanSchedState">Memuat jadwal...</span>
+        </div>
+        <div id="scanResultBox" class="scan-result-box">Arahkan wajah ke bingkai kamera...</div>
+        <div style="font-size:0.72rem;color:var(--muted);font-weight:700;">Baru Saja Presensi:</div>
+        <div id="scanMiniFeed" style="display:flex;flex-wrap:wrap;gap:4px;font-size:0.74rem;"></div>
+      </div>
     </div>
   </div>
 
   <div class="container">
+    <!-- NAVIGASI UMUM (ADMIN TERSEMBUNYI SEBELUM LOGIN) -->
     <div class="tabs no-print">
-      <button class="tab-btn active" data-tab="absensi" onclick="switchTab('absensi')"><span>📷</span><span>Scan</span></button>
-      <button class="tab-btn" data-tab="dashboard" onclick="switchTab('dashboard')"><span>🖥️</span><span>Dashboard</span></button>
-      <button class="tab-btn" data-tab="rekap" onclick="switchTab('rekap')"><span>📊</span><span>Rekap</span></button>
-      <button class="tab-btn" data-tab="kelola" onclick="switchTab('kelola')"><span>⚙️</span><span>Admin</span></button>
+      <button class="tab-btn active" data-tab="scan" onclick="switchTab('scan')"><span>📷</span><span>Scan</span></button>
+      <button class="tab-btn" data-tab="dashrekap" onclick="switchTab('dashrekap')"><span>📊</span><span>Dashboard &amp; Rekap</span></button>
+      <button class="tab-btn" data-tab="daftar" onclick="switchTab('daftar')"><span>👤</span><span>Daftar Wajah</span></button>
+      <button class="tab-btn" id="tabBtnAdmin" data-tab="admin" onclick="switchTab('admin')"><span>⚙️</span><span>Admin</span></button>
     </div>
 
-    <!-- ==================== TAB 1: MODE SCAN / ABSENSI ==================== -->
-    <div id="panel-absensi" class="panel active">
+    <!-- ==================== TAB 1: SCAN ==================== -->
+    <div id="panel-scan" class="panel active">
+      <div class="sched-banner" id="schedBanner">Memuat jadwal aktif...</div>
       <div class="grid-2">
         <div>
-          <!-- Collapsible Setting Pos HP -->
-          <button type="button" class="pos-toggle" onclick="document.getElementById('posDrawer').classList.toggle('open')">
-            <span id="posSummaryText">⚙️ Setting Pos: Putra • Kls 7, 8</span>
-            <span>▾</span>
-          </button>
-          <div class="pos-drawer" id="posDrawer">
-            <div class="row-2 form-group" style="margin-top:0;">
-              <div>
-                <label class="small-lbl">Asrama</label>
-                <select id="posAsrama" onchange="updatePosSummary()">
-                  <option value="Putra">Putra</option>
-                  <option value="Putri">Putri</option>
-                  <option value="Semua">Semua</option>
-                </select>
-              </div>
-              <div>
-                <label class="small-lbl">ID HP</label>
-                <input type="text" id="inpDeviceId" value="HP-1">
-              </div>
-            </div>
-            <label class="small-lbl" style="margin-top:8px;">Jenjang Pos HP:</label>
-            <div class="chip-group" id="jenjangChips">
-              <div class="chip active" data-val="Kelas 7" onclick="toggleChip(this);updatePosSummary()">Kls 7</div>
-              <div class="chip active" data-val="Kelas 8" onclick="toggleChip(this);updatePosSummary()">Kls 8</div>
-              <div class="chip" data-val="Kelas 9" onclick="toggleChip(this);updatePosSummary()">Kls 9</div>
-              <div class="chip" data-val="SMA" onclick="toggleChip(this);updatePosSummary()">SMA</div>
-            </div>
-            <button class="btn btn-dark btn-sm" style="width:100%;margin-top:8px;" onclick="loadFaceDataForPos()">🔄 Muat Data Wajah Pos Ini</button>
+          <label class="lbl">1. Pilih Unit Kegiatan</label>
+          <div class="chip-group" id="unitChips">
+            <div class="chip active" data-unit="Sekolah" onclick="selectUnit('Sekolah')">🏫 Sekolah</div>
+            <div class="chip" data-unit="Pesantren" onclick="selectUnit('Pesantren')">🕌 Pesantren</div>
+            <div class="chip" data-unit="Diniyah" onclick="selectUnit('Diniyah')">📖 Diniyah</div>
+            <div class="chip" data-unit="Takziran" onclick="selectUnit('Takziran')">⚠️ Takziran</div>
           </div>
 
-          <!-- Mode Presensi Utama vs Takziran -->
           <div class="row-2 form-group">
-            <button type="button" class="btn btn-sm" id="btnModeUtama" style="width:100%;" onclick="setScanMode('utama')">✅ Presensi Utama</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnModeTakzir" style="width:100%;" onclick="setScanMode('takziran')">⚠️ Takziran</button>
-          </div>
-          <div id="takzirBar" style="display:none;margin-top:6px;">
-            <select id="inpJenisTakziran">
-              <option value="Apel Takziran">Apel Takziran</option>
-              <option value="Piket Kebersihan">Piket Kebersihan</option>
-              <option value="Hafalan / Setoran">Hafalan / Setoran</option>
-            </select>
+            <div>
+              <label class="lbl">Tanggal</label>
+              <input type="date" id="scanTanggal" onchange="loadLogScan()">
+            </div>
+            <div>
+              <label class="lbl">Presensi / Sesi</label>
+              <select id="scanSesi" onchange="updateSchedBanner();loadLogScan()"></select>
+            </div>
           </div>
 
-          <!-- BIG LIVE SCAN BUTTON -->
-          <button type="button" class="btn-scan-big" id="btnStartScan" onclick="openFullscreenScanner()">
-            <span>📷</span> <span>MULAI LIVE SCAN</span>
-          </button>
+          <div class="row-2 form-group" id="wrapTakzirJenis" style="display:none;">
+            <div style="grid-column:1/3;">
+              <label class="lbl">Jenis Takziran</label>
+              <select id="inpJenisTakziran">
+                <option value="Apel Takziran">Apel Takziran</option>
+                <option value="Piket Kebersihan">Piket Kebersihan</option>
+                <option value="Hafalan / Setoran">Hafalan / Setoran</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-scan-big" id="btnOpenScan" onclick="openScan()">📷 MULAI LIVE SCAN</button>
 
           <div class="btn-group">
-            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="document.getElementById('fileCamAbsen').click()">📸 Scan Foto HP</button>
-            <input type="file" id="fileCamAbsen" accept="image/*" capture="user" class="hidden-input" onchange="handlePhotoScan(event)">
-            <button class="btn btn-outline btn-sm" onclick="toggleVoice()" id="btnVoiceMain">🔊 Suara ON</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="setScanLayout('split');openScan()">Mode Split HP</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="setScanLayout('compact');openScan()">Mode Bulat</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="setScanLayout('full');openScan()">Mode Full</button>
           </div>
 
-          <div id="statusAbsen" class="status-box warn">Ketuk "MULAI LIVE SCAN" untuk memuat data &amp; membuka kamera.</div>
-
-          <div class="slider-card">
-            <div class="slider-header">
-              <span>Ketatnya Deteksi</span>
-              <span style="color:var(--primary);" id="valThreshold">0.45</span>
-            </div>
-            <input type="range" id="rangeThreshold" min="0.30" max="0.60" step="0.01" value="0.45" oninput="document.getElementById('valThreshold').textContent=this.value">
-            <div class="slider-hint"><span>Lebih Ketat</span><span>Lebih Longgar</span></div>
+          <div class="form-group" style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);">
+            <span id="faceReadyInfo">Wajah aktif: 0</span>
+            <span id="queueInfo">Antrean: 0</span>
           </div>
-
-          <div class="sync-bar">
-            <span id="syncStatusText">Antrean kirim: 0</span>
-            <button class="btn btn-green btn-sm" onclick="flushSyncQueue()">Kirim</button>
+          <div style="margin-top:6px;">
+            <label class="lbl">Ketatnya Deteksi: <span id="valTh">0.45</span></label>
+            <input type="range" id="rangeTh" min="0.30" max="0.60" step="0.01" value="0.45" style="width:100%;" oninput="document.getElementById('valTh').textContent=this.value">
           </div>
         </div>
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:0.95rem;">📋 Log Kehadiran</strong>
-            <label style="font-size:0.74rem;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;">
-              <input type="checkbox" id="chkAutoSesi" checked onchange="toggleAutoSesi()"> Auto-Presensi
-            </label>
+            <strong style="font-size:0.9rem;">📋 Log Kehadiran Hari Ini</strong>
+            <button class="btn btn-outline btn-sm" onclick="loadLogScan()">🔄 Refresh</button>
           </div>
-
-          <div class="row-2 form-group">
-            <div>
-              <label class="small-lbl">Tanggal</label>
-              <input type="date" id="absenTanggal" onchange="loadLogHarianUI()">
-            </div>
-            <div>
-              <label class="small-lbl">Presensi</label>
-              <select id="absenSesi" onchange="loadLogHarianUI()"></select>
-            </div>
-          </div>
-          <div class="chip-group" id="sesiChips"></div>
-
-          <div class="row-2 form-group" style="align-items:end;">
-            <div>
-              <label class="small-lbl">Filter Kelas</label>
-              <select id="filterAbsenKelas" onchange="renderLogTable()"><option value="Semua">Semua Kelas</option></select>
-            </div>
-            <div><button class="btn btn-green btn-sm" style="width:100%;" onclick="copyLaporanWA()">📋 Salin WA</button></div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>NO</th><th class="sticky-col">NAMA</th><th>KELAS</th><th>STATUS</th></tr>
-              </thead>
-              <tbody id="tbodyLogAbsen">
-                <tr><td colspan="4" style="text-align:center;color:#64748b;">Belum ada data dimuat.</td></tr>
-              </tbody>
+          <div class="table-wrap" style="max-height:380px;">
+            <table class="matriks" style="min-width:340px;">
+              <thead><tr><th>NO</th><th>NAMA</th><th>KELAS</th><th>STATUS</th></tr></thead>
+              <tbody id="tbodyScanLog"><tr><td colspan="4" style="color:var(--muted);">Belum ada data.</td></tr></tbody>
             </table>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== TAB 2: DASHBOARD MONITOR ==================== -->
-    <div id="panel-dashboard" class="panel">
-      <div class="dash-wrap" id="dashWrap">
-        <div class="dash-top">
-          <div>
-            <div style="font-size:0.78rem;color:#94a3b8;font-weight:700;">MONITOR PRESENSI REAL-TIME</div>
-            <div style="font-size:1.25rem;font-weight:800;" id="dashTitle">Presensi: Subuh</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="dash-clock" id="dashClock">00:00:00</div>
-            <div style="margin-top:6px;display:flex;gap:6px;justify-content:flex-end;">
-              <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);" onclick="loadDashboardUI()">🔄 Refresh</button>
-              <button class="btn btn-sm" onclick="toggleDashFullscreen()">🖥️ Layar Penuh</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="dash-cards">
-          <div class="d-card"><div class="lbl">Total Hadir</div><div class="val" style="color:#4ade80;" id="dTotalHadir">0 / 0</div></div>
-          <div class="d-card"><div class="lbl">Asrama Putra</div><div class="val" style="color:#38bdf8;" id="dPutra">0 / 0</div></div>
-          <div class="d-card"><div class="lbl">Asrama Putri</div><div class="val" style="color:#f472b6;" id="dPutri">0 / 0</div></div>
-          <div class="d-card"><div class="lbl">Persentase</div><div class="val" style="color:#fbbf24;" id="dPersen">0%</div></div>
-        </div>
-
-        <div style="font-size:0.8rem;font-weight:700;color:#cbd5e1;margin-bottom:6px;">Progres Kehadiran Per Kelas</div>
-        <div class="d-prog-grid" id="dashKelasGrid"></div>
-
-        <div class="dash-feed">
-          <div style="font-size:0.8rem;font-weight:700;color:#cbd5e1;margin-bottom:6px;">🕒 Terbaru Presensi</div>
-          <div id="dashRecentFeed" style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.78rem;"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 3: REKAP LAPORAN (SIAP PRINT BERWARNA) ==================== -->
-    <div id="panel-rekap" class="panel">
-      <div class="print-only" style="border-bottom:3px solid #1e3a8a;padding-bottom:8px;margin-bottom:10px;text-align:center;">
-        <h2 style="color:#1e3a8a;font-size:1.3rem;">LAPORAN REKAPITULASI PRESENSI SANTRI</h2>
-        <p id="printSubTitle" style="font-size:0.85rem;color:#334155;"></p>
+    <!-- ==================== TAB 2: DASHBOARD & REKAP (TERPADU & TOGGLEABLE) ==================== -->
+    <div id="panel-dashrekap" class="panel">
+      <div class="print-only" style="border-bottom:3px solid var(--th-bg);padding-bottom:8px;margin-bottom:10px;text-align:center;">
+        <h2 id="printTitle">Presensi Afaada</h2>
+        <p id="printSub" style="font-size:0.84rem;"></p>
       </div>
 
-      <div class="no-print" style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:10px;">
-        <div class="row-2">
+      <!-- Bar Saklar Tampilkan / Sembunyikan -->
+      <div class="toggle-bar no-print">
+        <span>👁️ Tampilkan:</span>
+        <label style="cursor:pointer;"><input type="checkbox" id="tgKpi" checked onchange="applyDashToggles()"> KPI</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="tgGrafik" checked onchange="applyDashToggles()"> Grafik</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="tgFeed" checked onchange="applyDashToggles()"> Live Feed</label>
+        <label style="cursor:pointer;"><input type="checkbox" id="tgTabel" checked onchange="applyDashToggles()"> Tabel Matriks</label>
+      </div>
+
+      <!-- Kontrol Filter Dashboard & Rekap -->
+      <div class="no-print" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;">
+        <div class="row-3">
           <div>
-            <label class="small-lbl">Jenis Laporan</label>
-            <select id="rekapMode" onchange="toggleRekapInputs()">
-              <option value="harian">Harian</option>
-              <option value="mingguan">Mingguan (7 Hari)</option>
-              <option value="bulanan" selected>Bulanan</option>
+            <label class="lbl">Unit</label>
+            <select id="rkUnit" onchange="onRkUnitChange()">
+              <option value="Sekolah">Sekolah (Libur Ahad)</option>
+              <option value="Pesantren">Pesantren (Masuk Terus)</option>
+              <option value="Diniyah">Diniyah (Libur Sabtu)</option>
             </select>
           </div>
-          <div id="wrapRekapBulan">
-            <label class="small-lbl">Pilih Bulan</label>
-            <select id="rekapBulan"></select>
+          <div>
+            <label class="lbl">Mode Rekap</label>
+            <select id="rkMode" onchange="toggleRkMode()">
+              <option value="matriks">Matriks Bulanan (1–31)</option>
+              <option value="gabungan">Gabungan 3 Unit</option>
+              <option value="santri">Per Santri</option>
+            </select>
           </div>
-          <div id="wrapRekapTgl" style="display:none;">
-            <label class="small-lbl">Pilih Tanggal</label>
-            <input type="date" id="rekapTanggal">
+          <div>
+            <label class="lbl">Bulan</label>
+            <select id="rkBulan"></select>
           </div>
         </div>
-        <div class="row-2 form-group">
-          <div>
-            <label class="small-lbl">Kelas</label>
-            <select id="rekapKelas"><option value="Semua">Semua Kelas</option></select>
+        <div class="row-3 form-group">
+          <div id="wrapRkSesi">
+            <label class="lbl">Sesi Spesifik</label>
+            <select id="rkSesi"><option value="Semua">Semua Sesi</option></select>
           </div>
           <div>
-            <label class="small-lbl">Presensi</label>
-            <select id="rekapSesi"><option value="Semua">Semua</option></select>
+            <label class="lbl">Kelompok</label>
+            <select id="rkGroupType" onchange="populateRkGroupVals()">
+              <option value="kelas_sekolah">Per Kelas Sekolah</option>
+              <option value="kamar">Per Kamar / Asrama</option>
+              <option value="kelas_diniyah">Per Kelas Diniyah</option>
+            </select>
+          </div>
+          <div id="wrapRkGroupVal">
+            <label class="lbl">Pilih Kelas / Kamar</label>
+            <select id="rkGroupVal"><option value="Semua">Semua</option></select>
+          </div>
+          <div id="wrapRkSantri" style="display:none;">
+            <label class="lbl">Pilih Santri</label>
+            <select id="rkSantriId"></select>
           </div>
         </div>
         <div class="btn-group">
-          <button class="btn btn-purple" style="flex:1;" onclick="loadRekapUI()">Tampilkan</button>
-          <button class="btn btn-dark btn-sm" onclick="window.print()">🖨️ Print Berwarna</button>
-          <button class="btn btn-green btn-sm" onclick="downloadRekapCSV()">⬇ CSV</button>
-          <button class="btn btn-amber btn-sm" onclick="arsipkanBulanIni()">Arsip</button>
+          <button class="btn" style="flex:1;" onclick="loadDashRekap()">Tampilkan Data</button>
+          <button class="btn btn-blue btn-sm" onclick="exportExcelMatriks()">Export Excel</button>
+          <button class="btn btn-dark btn-sm" onclick="window.print()">Cetak</button>
         </div>
       </div>
 
-      <div class="sum-cards" id="rekapSummary"></div>
-
-      <div class="table-wrap" style="max-height:520px;">
-        <table id="tableRekap">
-          <thead id="theadRekap"><tr><th>NO</th><th class="sticky-col">NAMA SANTRI</th><th>KELAS</th><th>TOTAL</th></tr></thead>
-          <tbody id="tbodyRekap"><tr><td colspan="4" style="text-align:center;color:#64748b;">Klik Tampilkan untuk memuat laporan.</td></tr></tbody>
-        </table>
+      <!-- KPI Cards -->
+      <div id="secKpi" class="kpi-grid">
+        <div class="kpi-card"><div class="k-lbl">Total Hadir Hari Ini</div><div class="k-val" style="color:var(--primary);" id="kpiHadir">0 / 0</div></div>
+        <div class="kpi-card"><div class="k-lbl">Putra</div><div class="k-val" style="color:#2563eb;" id="kpiPutra">0 / 0</div></div>
+        <div class="kpi-card"><div class="k-lbl">Putri</div><div class="k-val" style="color:#db2777;" id="kpiPutri">0 / 0</div></div>
+        <div class="kpi-card"><div class="k-lbl">Izin / Sakit / Telat</div><div class="k-val" style="color:#d97706;" id="kpiOther">0</div></div>
       </div>
 
-      <div class="print-only" style="margin-top:24px;display:flex;justify-content:space-between;font-size:0.82rem;padding:0 20px;">
-        <div style="text-align:center;">Mengetahui,<br>Pengasuh / Kepala<br><br><br>( __________________ )</div>
-        <div style="text-align:center;">Penanggung Jawab<br>Pengurus Presensi<br><br><br>( __________________ )</div>
+      <!-- Grafik Progres Per Kelas/Kamar -->
+      <div id="secGrafik" class="prog-grid"></div>
+
+      <!-- Live Feed Scan Terakhir -->
+      <div id="secFeed" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:10px;">
+        <div style="font-size:0.74rem;font-weight:700;color:var(--muted);margin-bottom:4px;">🕒 Live Feed Scan Hari Ini</div>
+        <div id="dashFeedBox" style="display:flex;flex-wrap:wrap;gap:5px;font-size:0.74rem;">Belum ada data.</div>
+      </div>
+
+      <!-- Tabel Matriks Rekap (1-31) -->
+      <div id="secTabel">
+        <div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px;">
+          Keterangan: <b class="st-h">•</b> = Hadir, <b class="st-s">S</b> = Sakit, <b class="st-i">I</b> = Izin, <b class="st-a">A</b> = Alpha, <b style="color:var(--libur-text);">L</b> = Libur
+        </div>
+        <div class="table-wrap">
+          <table class="matriks" id="tblRekap">
+            <thead id="theadRk"><tr><th>No</th><th>Nama Santri</th></tr></thead>
+            <tbody id="tbodyRk"><tr><td colspan="2" style="color:var(--muted);padding:16px;">Klik "Tampilkan Data" untuk memuat rekap.</td></tr></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- ==================== TAB 4: ADMIN & KELOLA SANTRI ==================== -->
-    <div id="panel-kelola" class="panel">
-      <div id="adminLockNotice" style="text-align:center;padding:28px 12px;">
-        <div style="font-size:2.4rem;">🔒</div>
-        <h3 style="margin:6px 0;">Area Khusus Admin</h3>
-        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">Masukkan PIN Admin untuk mengelola data santri, jadwal presensi, dan daftar takziran.</p>
-        <div style="max-width:240px;margin:0 auto;">
-          <input type="password" id="inpAdminPin" placeholder="Masukkan PIN (default: 1234)" style="text-align:center;">
-          <button class="btn" style="margin-top:8px;" onclick="unlockAdmin()">Buka Mode Admin</button>
+    <!-- ==================== TAB 3: DAFTAR WAJAH (PUBLIK TANPA LOGIN) ==================== -->
+    <div id="panel-daftar" class="panel">
+      <div style="max-width:520px;margin:0 auto;">
+        <h3 style="font-size:1rem;margin-bottom:4px;">Pendaftaran Wajah Santri</h3>
+        <p style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">Pilih kelas dan nama santri, arahkan wajah ke kamera, pastikan akurasi tinggi, lalu simpan.</p>
+        <div class="row-2">
+          <div>
+            <label class="lbl">Pilih Kelas</label>
+            <select id="regKelas" onchange="populateRegSantri()"></select>
+          </div>
+          <div>
+            <label class="lbl">Pilih Santri</label>
+            <select id="regSantri"></select>
+          </div>
+        </div>
+        <div class="cam-reg">
+          <video id="regVideo" autoplay playsinline muted></video>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn btn-outline btn-sm" onclick="startRegCamera()">Nyalakan Kamera</button>
+          <button class="btn btn-blue btn-sm" onclick="captureRegFace()">Scan Wajah</button>
+          <button class="btn btn-dark btn-sm" onclick="stopAllCams()">Matikan</button>
+          <div><span class="acc-badge" id="regAccBadge" style="background:var(--surface);border:1px solid var(--border);">Akurasi: - %</span></div>
+        </div>
+        <button class="btn" style="margin-top:10px;" id="btnSaveFace" disabled onclick="saveRegFace()">💾 Simpan Wajah Santri</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: ADMIN (TERSEMBUNYI HINGGA LOGIN PIN) ==================== -->
+    <div id="panel-admin" class="panel">
+      <div class="admin-subtabs">
+        <button class="chip active" onclick="openAdminSec('identitas', this)">🎨 Identitas &amp; Tema</button>
+        <button class="chip" onclick="openAdminSec('santri', this)">👥 Data Santri</button>
+        <button class="chip" onclick="openAdminSec('jadwal', this)">⏰ Jadwal &amp; Batas</button>
+        <button class="chip" onclick="openAdminSec('libur', this)">📅 Kalender Libur</button>
+        <button class="chip" onclick="openAdminSec('takzir', this)">⚠️ Takziran</button>
+      </div>
+
+      <!-- Identitas & Tema -->
+      <div id="adm-identitas" class="admin-sec active">
+        <div class="row-2">
+          <div><label class="lbl">Judul Aplikasi</label><input type="text" id="cfgTitle"></div>
+          <div><label class="lbl">Subjudul</label><input type="text" id="cfgSubtitle"></div>
+        </div>
+        <div class="row-2 form-group">
+          <div>
+            <label class="lbl">Tema Default</label>
+            <select id="cfgTheme">
+              <option value="emerald">Islami / Emerald</option>
+              <option value="indigo">Modern / Indigo</option>
+              <option value="dark">Gelap / Dark Mode</option>
+            </select>
+          </div>
+          <div><label class="lbl">PIN Admin Baru (kosongkan jika tidak ganti)</label><input type="password" id="cfgPin" placeholder="PIN Baru"></div>
+        </div>
+        <button class="btn" style="margin-top:10px;max-width:240px;" onclick="saveAdminConfig()">Simpan Identitas</button>
+      </div>
+
+      <!-- Data Santri -->
+      <div id="adm-santri" class="admin-sec">
+        <div class="row-2">
+          <div><label class="lbl">Nama Lengkap</label><input type="text" id="sNama"></div>
+          <div><label class="lbl">Asrama</label><select id="sAsrama"><option value="Putra">Putra</option><option value="Putri">Putri</option></select></div>
+        </div>
+        <div class="row-3 form-group">
+          <div><label class="lbl">Kelas Sekolah</label><input type="text" id="sKelasSek" placeholder="10.A"></div>
+          <div><label class="lbl">Kamar</label><input type="text" id="sKamar" placeholder="Kamar 1"></div>
+          <div><label class="lbl">Kelas Diniyah</label><input type="text" id="sKelasDin" placeholder="Ula A"></div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="saveNewSantri()">+ Simpan Santri</button>
+          <button class="btn btn-amber btn-sm" onclick="document.getElementById('fileImpJson').click()">Import JSON</button>
+          <input type="file" id="fileImpJson" accept=".json" class="hidden-input" onchange="importJsonFile(event)">
         </div>
       </div>
 
-      <div id="adminContent" style="display:none;">
-        <div class="grid-2">
-          <div>
-            <div class="cam-box">
-              <video id="videoKelola" autoplay playsinline muted style="display:none;"></video>
-              <div id="overlayKelola" style="font-size:0.8rem;">
-                <div>Kamera Daftar Wajah</div>
-                <button class="btn btn-sm" style="margin-top:8px;" onclick="startKelolaCamera()">Nyalakan Kamera</button>
-              </div>
-            </div>
-            <div class="btn-group">
-              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="document.getElementById('fileCamKelola').click()">📸 Foto HP</button>
-              <input type="file" id="fileCamKelola" accept="image/*" capture="user" class="hidden-input" onchange="handlePhotoRegister(event)">
-              <button class="btn btn-dark btn-sm" onclick="stopAllCameras()">Matikan</button>
-            </div>
-            <input type="hidden" id="editSantriId">
-            <div class="form-group"><label class="small-lbl">Nama Lengkap</label><input type="text" id="inpNama"></div>
-            <div class="row-2 form-group">
-              <div><label class="small-lbl">Asrama</label><select id="inpAsrama"><option value="Putra">Putra</option><option value="Putri">Putri</option></select></div>
-              <div><label class="small-lbl">Jenjang</label><select id="inpJenjang"><option value="Kelas 7">Kelas 7</option><option value="Kelas 8">Kelas 8</option><option value="Kelas 9">Kelas 9</option><option value="SMA">SMA</option></select></div>
-            </div>
-            <div class="form-group"><label class="small-lbl">Kelas</label><input type="text" id="inpKelas" placeholder="Contoh: 7A"></div>
-            <div id="statusKelola" class="status-box warn" style="display:none;"></div>
-            <div class="btn-group">
-              <button class="btn" onclick="rekamWajah()">📷 Rekam &amp; Simpan</button>
-              <button class="btn btn-outline btn-sm" onclick="simpanSantriServer(null)">Tanpa Wajah</button>
-              <button class="btn btn-outline btn-sm" onclick="resetFormSantri()">Reset</button>
-            </div>
+      <!-- Jadwal & Batas Sesi -->
+      <div id="adm-jadwal" class="admin-sec">
+        <div id="admJadwalList"></div>
+        <button class="btn btn-sm" style="margin-top:8px;" onclick="saveAdminJadwal()">Simpan Semua Jadwal</button>
+      </div>
 
-            <!-- Kelola Daftar Takziran -->
-            <div style="margin-top:14px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
-              <strong style="font-size:0.86rem;color:#9a3412;">⚠️ Kelola Santri Takziran</strong>
-              <div id="listTakziranBox" style="margin-top:6px;font-size:0.78rem;"></div>
-            </div>
-          </div>
-
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong>Santri Terdaftar</strong>
-              <span class="pill-kelas" id="badgeTotalSantri">0 santri</span>
-            </div>
-            <div class="row-2">
-              <button class="btn btn-dark btn-sm" style="width:100%;" onclick="exportJsonBackup()">⬇ Backup JSON</button>
-              <button class="btn btn-amber btn-sm" style="width:100%;" onclick="document.getElementById('fileRestoreJson').click()">⬆ Restore JSON</button>
-              <input type="file" id="fileRestoreJson" accept=".json" class="hidden-input" onchange="importJsonBackup(event)">
-            </div>
-            <div class="row-2 form-group">
-              <select id="filterKelolaAsrama" onchange="loadMasterSantriUI()"><option value="Semua">Semua Asrama</option><option value="Putra">Putra</option><option value="Putri">Putri</option></select>
-              <select id="filterKelolaKelas" onchange="loadMasterSantriUI()"><option value="Semua">Semua Kelas</option></select>
-            </div>
-            <div id="accordionSantri" style="margin-top:8px;max-height:460px;overflow-y:auto;"></div>
-          </div>
+      <!-- Kalender Libur -->
+      <div id="adm-libur" class="admin-sec">
+        <div class="row-3">
+          <div><label class="lbl">Tanggal</label><input type="date" id="lbTgl"></div>
+          <div><label class="lbl">Unit</label><select id="lbUnit"><option value="Semua">Semua</option><option value="Sekolah">Sekolah</option><option value="Diniyah">Diniyah</option><option value="Pesantren">Pesantren</option></select></div>
+          <div><label class="lbl">Keterangan</label><input type="text" id="lbKet" placeholder="Libur Nasional"></div>
         </div>
+        <button class="btn btn-sm" style="margin-top:8px;" onclick="addLibur()">+ Tambah Libur</button>
+        <div id="admLiburList" style="margin-top:10px;font-size:0.8rem;"></div>
+      </div>
+
+      <!-- Takziran -->
+      <div id="adm-takzir" class="admin-sec">
+        <div class="row-3">
+          <div><label class="lbl">Pilih Santri</label><select id="tzSantri"></select></div>
+          <div><label class="lbl">Jenis Takziran</label><input type="text" id="tzJenis" value="Apel Takziran"></div>
+          <div style="display:flex;align-items:end;"><button class="btn btn-amber btn-sm" style="width:100%;" onclick="addTakzir()">+ Tambah</button></div>
+        </div>
+        <div id="admTakzirList" style="margin-top:10px;font-size:0.8rem;"></div>
       </div>
     </div>
   </div>
@@ -745,219 +664,206 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzuc_OCK0aIxWXPCukN_YbnEoipzdiQareDq7F1b7i5fqcOhvRGX9JdjDHmRwqmygTCvw/exec";
     const MODEL_URL = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/";
+    const THEMES = ["emerald", "indigo", "dark"];
 
+    let cfg = { sesiList: [], kelasSekolahList: [], kamarList: [], kelasDiniyahList: [], bulanList: [], liburList: [] };
+    let allSantri = [];
+    let currentUnit = "Sekolah";
     let modelsLoaded = false;
     let activeStream = null;
-    let scanInterval = null;
-    let isScanning = false;
-    let currentFacing = "user";
-    let voiceEnabled = true;
-    let scanMode = "utama";
+    let scanTimer = null;
+    let facingMode = "user";
+    let voiceOn = true;
     let isAdmin = false;
-
-    let appConfig = { sesiList: [], kelasList: [], bulanList: [], currentBulan: "", currentTanggal: "", autoSesi: true };
-    let masterCache = [];
-    let posSantriList = [];
-    let takziranList = [];
-    let logMap = {};
-    let lastRekapData = null;
-
     let syncQueue = [];
-    let isSyncing = false;
-    let cooldownMap = {};
-    let dashTimer = null;
+    let cooldown = {};
+    let scannedFeed = [];
+    let pendingFaceDesc = null;
+    let lastMatriks = null;
 
-    // ===== NETWORK INDICATOR =====
-    function setNetStatus(state, label) {
-      const cls = state === "ok" ? "net-ok" : state === "slow" ? "net-slow" : "net-off";
-      ["netBadge", "fsNetBadge"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.className = "net-badge " + cls;
-      });
-      const t1 = document.getElementById("netText"); if (t1) t1.textContent = label;
-      const t2 = document.getElementById("fsNetText"); if (t2) t2.textContent = state === "ok" ? "OK" : state === "slow" ? "Lambat" : "Offline";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("presensi_theme", t);
+    }
+    function cycleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "emerald";
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      applyTheme(next);
+      toast("Tema: " + next);
     }
 
-    async function callApi(action, payload = {}) {
-      if (!navigator.onLine) {
-        setNetStatus("off", "Terputus");
-        throw new Error("Tidak ada koneksi internet.");
-      }
+    function setNet(state, txt) {
+      const el = document.getElementById("netBadge");
+      el.className = "net-badge " + (state === "ok" ? "net-ok" : state === "slow" ? "net-slow" : "net-off");
+      document.getElementById("netText").textContent = txt;
+    }
+
+    async function api(action, payload = {}) {
+      if (!navigator.onLine) { setNet("off", "Offline"); throw new Error("Tidak ada internet."); }
       const t0 = performance.now();
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, payload }),
-          signal: ctrl.signal
-        });
-        clearTimeout(timer);
-        const dt = performance.now() - t0;
-        const json = await res.json();
-        if (dt > 2500) setNetStatus("slow", "Lambat");
-        else setNetStatus("ok", "Terhubung");
-        if (!json.ok) throw new Error(json.error || "Kesalahan server.");
-        return json.data;
-      } catch (err) {
-        clearTimeout(timer);
-        setNetStatus(navigator.onLine ? "slow" : "off", navigator.onLine ? "Lambat" : "Terputus");
-        throw err;
-      }
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, payload })
+      });
+      const json = await res.json();
+      setNet((performance.now() - t0) > 2500 ? "slow" : "ok", (performance.now() - t0) > 2500 ? "Lambat" : "Online");
+      if (!json.ok) throw new Error(json.error || "API error");
+      return json.data;
     }
 
-    window.addEventListener("online", () => { setNetStatus("ok", "Terhubung"); flushSyncQueue(); });
-    window.addEventListener("offline", () => setNetStatus("off", "Terputus"));
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.style.display = "block";
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.style.display = "none", 2600);
+    }
+
+    function speak(txt) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = "id-ID"; speechSynthesis.speak(u); } catch (e) {}
+    }
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      document.getElementById("btnVoiceScan").textContent = voiceOn ? "🔊" : "🔇";
+    }
 
     window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("presensi_theme");
+      if (savedTheme) applyTheme(savedTheme);
+      setInterval(() => {
+        const s = new Date().toLocaleTimeString("id-ID", { hour12: false });
+        document.getElementById("hdrClock").textContent = s;
+        document.getElementById("scanClock").textContent = s;
+        updateSchedBanner();
+      }, 1000);
+      setInterval(flushQueue, 6000);
       initApp();
-      updateClock();
-      setInterval(updateClock, 1000);
-      setInterval(flushSyncQueue, 6000);
-      if (new URLSearchParams(window.location.search).get("mode") === "dashboard") {
-        switchTab("dashboard");
-        document.getElementById("dashWrap").classList.add("fullscreen");
-      }
     });
-
-    function updateClock() {
-      const el = document.getElementById("dashClock");
-      if (el) el.textContent = new Date().toLocaleTimeString("id-ID", { hour12: false });
-    }
 
     async function initApp() {
       try {
-        const cfg = await callApi("getInitialConfig");
-        appConfig = cfg;
-        document.getElementById("absenTanggal").value = cfg.currentTanggal;
-        document.getElementById("rekapTanggal").value = cfg.currentTanggal;
-        document.getElementById("chkAutoSesi").checked = cfg.autoSesi !== false;
-        document.getElementById("badgeTotalSantri").textContent = cfg.totalSantri + " santri";
+        cfg = await api("getInitialConfig");
+        document.getElementById("hdrTitle").textContent = cfg.appTitle || "Presensi Afaada";
+        document.getElementById("hdrSubtitle").textContent = cfg.appSubtitle || "";
+        document.getElementById("printTitle").textContent = cfg.appTitle || "Presensi Afaada";
+        document.getElementById("cfgTitle").value = cfg.appTitle || "";
+        document.getElementById("cfgSubtitle").value = cfg.appSubtitle || "";
+        document.getElementById("cfgTheme").value = cfg.defaultTheme || "emerald";
+        if (!localStorage.getItem("presensi_theme")) applyTheme(cfg.defaultTheme || "emerald");
 
-        populateSelect("filterKelolaKelas", cfg.kelasList, true);
-        populateSelect("filterAbsenKelas", cfg.kelasList, true);
-        populateSelect("rekapKelas", cfg.kelasList, true);
-        populateSelect("rekapBulan", cfg.bulanList, false);
+        document.getElementById("scanTanggal").value = cfg.currentTanggal;
+        fillSel("rkBulan", cfg.bulanList, false);
+        allSantri = await api("getSantriList", { includeEmbedding: true });
+        document.getElementById("faceReadyInfo").textContent = "Wajah aktif: " + allSantri.filter(x => x.hasEmbedding).length;
 
-        const sesiSel = document.getElementById("absenSesi");
-        const rekapSesi = document.getElementById("rekapSesi");
-        const chipBox = document.getElementById("sesiChips");
-        sesiSel.innerHTML = "";
-        rekapSesi.innerHTML = '<option value="Semua">Semua</option>';
-        chipBox.innerHTML = "";
-        cfg.sesiList.forEach(s => {
-          sesiSel.add(new Option(s.nama, s.nama));
-          rekapSesi.add(new Option(s.nama, s.nama));
-          const c = document.createElement("div");
-          c.className = "chip";
-          c.textContent = s.nama;
-          c.onclick = () => {
-            document.getElementById("chkAutoSesi").checked = false;
-            sesiSel.value = s.nama;
-            highlightSesiChip(s.nama);
-            loadLogHarianUI();
-          };
-          chipBox.appendChild(c);
-        });
-
-        applyAutoSesiIfEnabled();
-        updatePosSummary();
-        loadFaceDataForPos();
-      } catch (err) {
-        showToast("Gagal konek API: " + err.message);
-      }
+        fillSel("regKelas", cfg.kelasSekolahList, true);
+        populateRegSantri();
+        populateRkGroupVals();
+        fillSantriSelects();
+        selectUnit("Sekolah");
+        onRkUnitChange();
+      } catch (e) { toast("Gagal memuat config: " + e.message); }
     }
 
-    function applyAutoSesiIfEnabled() {
-      if (!document.getElementById("chkAutoSesi").checked || !appConfig.sesiList.length) return;
-      const now = new Date();
-      const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-      let matched = appConfig.sesiList[0].nama;
-      for (const s of appConfig.sesiList) {
-        if (s.mulai && s.batas && hhmm >= s.mulai && hhmm <= s.batas) { matched = s.nama; break; }
-      }
-      document.getElementById("absenSesi").value = matched;
-      highlightSesiChip(matched);
+    function fillSel(id, arr, withAll) {
+      const el = document.getElementById(id); if (!el) return;
+      el.innerHTML = withAll ? '<option value="Semua">Semua</option>' : "";
+      (arr || []).forEach(v => el.add(new Option(v, v)));
     }
 
-    function highlightSesiChip(nama) {
-      document.querySelectorAll("#sesiChips .chip").forEach(c => c.classList.toggle("primary-active", c.textContent === nama));
-    }
-
-    function toggleAutoSesi() {
-      if (document.getElementById("chkAutoSesi").checked) {
-        applyAutoSesiIfEnabled();
-        loadLogHarianUI();
-      }
-    }
-
-    function populateSelect(elId, arr, includeSemua) {
-      const el = document.getElementById(elId);
-      el.innerHTML = "";
-      if (includeSemua) el.add(new Option("Semua Kelas", "Semua"));
-      arr.forEach(item => el.add(new Option(item, item)));
-    }
-
-    function updatePosSummary() {
-      const asr = document.getElementById("posAsrama").value;
-      const jen = Array.from(document.querySelectorAll("#jenjangChips .chip.active")).map(c => c.textContent.replace("Kls ", "")).join(", ");
-      document.getElementById("posSummaryText").textContent = `⚙️ Setting Pos: ${asr} • Kls ${jen || "Semua"}`;
-    }
-
-    function setScanMode(mode) {
-      scanMode = mode;
-      document.getElementById("btnModeUtama").className = mode === "utama" ? "btn btn-sm" : "btn btn-outline btn-sm";
-      document.getElementById("btnModeTakzir").className = mode === "takziran" ? "btn btn-amber btn-sm" : "btn btn-outline btn-sm";
-      document.getElementById("takzirBar").style.display = mode === "takziran" ? "block" : "none";
-      const big = document.getElementById("btnStartScan");
-      big.className = mode === "takziran" ? "btn-scan-big takzir" : "btn-scan-big";
-      big.innerHTML = mode === "takziran" ? "<span>⚠️</span><span>MULAI SCAN TAKZIRAN</span>" : "<span>📷</span><span>MULAI LIVE SCAN</span>";
+    function fillSantriSelects() {
+      ["rkSantriId", "tzSantri"].forEach(id => {
+        const el = document.getElementById(id); if (!el) return;
+        el.innerHTML = "";
+        allSantri.forEach(s => el.add(new Option(`${s.nama} (${s.kelasSekolah})`, s.id)));
+      });
     }
 
     function switchTab(tab) {
-      stopAllCameras();
-      if (dashTimer) { clearInterval(dashTimer); dashTimer = null; }
+      stopAllCams();
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
-      if (tab === "dashboard") {
-        loadDashboardUI();
-        dashTimer = setInterval(loadDashboardUI, 8000);
+      if (tab === "dashrekap") loadDashRekap();
+      if (tab === "admin" && isAdmin) { renderAdmJadwal(); renderAdmLibur(); loadAdmTakzir(); }
+    }
+
+    /* ===== LOCK & ADMIN ===== */
+    function onLockClick() {
+      if (isAdmin) {
+        isAdmin = false;
+        document.getElementById("btnLock").textContent = "🔒";
+        document.getElementById("btnLock").classList.remove("unlocked");
+        document.getElementById("tabBtnAdmin").classList.remove("visible");
+        switchTab("scan");
+        toast("Mode Admin dikunci.");
+      } else {
+        document.getElementById("inpPinModal").value = "";
+        document.getElementById("pinModal").classList.add("active");
       }
     }
-
-    function toggleChip(el) { el.classList.toggle("active"); }
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg; t.style.display = "block";
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.style.display = "none", 2600);
-    }
-
-    function toggleVoice() {
-      voiceEnabled = !voiceEnabled;
-      document.getElementById("btnVoiceToggle").textContent = voiceEnabled ? "🔊" : "🔇";
-      document.getElementById("btnVoiceMain").textContent = voiceEnabled ? "🔊 Suara ON" : "🔇 Suara OFF";
-    }
-
-    function speakText(text) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    function closePinModal() { document.getElementById("pinModal").classList.remove("active"); }
+    async function submitPin() {
       try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "id-ID";
-        u.rate = 1.05;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+        const res = await api("verifyAdminPin", { pin: document.getElementById("inpPinModal").value });
+        if (!res.ok) return toast("PIN salah!");
+        isAdmin = true;
+        closePinModal();
+        document.getElementById("btnLock").textContent = "🔓";
+        document.getElementById("btnLock").classList.add("unlocked");
+        document.getElementById("tabBtnAdmin").classList.add("visible");
+        switchTab("admin");
+        toast("Mode Admin aktif.");
+      } catch (e) { toast(e.message); }
     }
 
-    function shortTwoWords(nama) {
-      return String(nama || "").trim().split(/\s+/).slice(0, 2).join(" ");
+    /* ===== UNIT, JADWAL & LIVE BANNER ===== */
+    function selectUnit(u) {
+      currentUnit = u;
+      document.querySelectorAll("#unitChips .chip").forEach(c => c.classList.toggle("active", c.dataset.unit === u));
+      document.getElementById("wrapTakzirJenis").style.display = u === "Takziran" ? "block" : "none";
+      const btn = document.getElementById("btnOpenScan");
+      btn.className = u === "Takziran" ? "btn-scan-big takzir" : "btn-scan-big";
+      btn.textContent = u === "Takziran" ? "⚠️ MULAI SCAN TAKZIRAN" : "📷 MULAI LIVE SCAN";
+
+      const sel = document.getElementById("scanSesi");
+      sel.innerHTML = "";
+      const list = cfg.sesiList.filter(s => s.unit === u);
+      if (u === "Takziran") sel.add(new Option("Takziran", "Takziran"));
+      else list.forEach(s => sel.add(new Option(s.nama, s.nama)));
+      updateSchedBanner();
+      loadLogScan();
+    }
+
+    function getActiveSesiObj() {
+      const nm = document.getElementById("scanSesi").value;
+      return cfg.sesiList.find(s => s.unit === currentUnit && s.nama === nm);
+    }
+
+    function updateSchedBanner() {
+      const b = document.getElementById("schedBanner");
+      const stLbl = document.getElementById("scanSchedState");
+      const s = getActiveSesiObj();
+      if (!s) { b.className = "sched-banner closed"; b.textContent = "Mode: " + currentUnit; return; }
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      let cls = "closed", label = "Di luar jam presensi";
+      if (s.mulai && s.batas && hhmm >= s.mulai && hhmm <= s.batas) { cls = "ok"; label = "🟢 Tepat Waktu"; }
+      else if (s.batas && s.selesai && hhmm > s.batas && hhmm <= s.selesai) { cls = "late"; label = "🟡 Lewat Batas Telat"; }
+      b.className = "sched-banner " + cls;
+      b.innerHTML = `<span>${label}: <b>${s.nama}</b></span><span>Mulai ${s.mulai} • Telat ${s.batas} • Tutup ${s.selesai}</span>`;
+      if (stLbl) stLbl.textContent = label;
+    }
+
+    /* ===== LIVE SCAN (3 LAYOUT) ===== */
+    function setScanLayout(mode) {
+      const ov = document.getElementById("scanOverlay");
+      ov.classList.remove("mode-split", "mode-compact", "mode-full");
+      ov.classList.add("mode-" + mode);
     }
 
     async function ensureModels() {
       if (modelsLoaded) return true;
-      showToast("Memuat model AI wajah...");
+      toast("Memuat model AI wajah...");
       try {
         await Promise.all([
           faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
@@ -965,502 +871,362 @@
           faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
         ]);
         modelsLoaded = true; return true;
-      } catch (e) { showToast("Gagal memuat model AI."); return false; }
+      } catch (e) { toast("Gagal memuat model AI."); return false; }
     }
 
-    // ===== FULLSCREEN LIVE SCANNER =====
-    async function openFullscreenScanner() {
-      if (posSantriList.length === 0) await loadFaceDataForPos();
+    async function openScan() {
       if (!(await ensureModels())) return;
-      const asr = document.getElementById("posAsrama").value;
-      const sesi = scanMode === "takziran" ? document.getElementById("inpJenisTakziran").value : (document.getElementById("absenSesi").value || "Umum");
-      document.getElementById("fsInfoPill").textContent = `${scanMode === "takziran" ? "TAKZIRAN" : asr} • ${sesi}`;
-      document.getElementById("fsFrame").className = scanMode === "takziran" ? "fs-frame takzir" : "fs-frame";
-      document.getElementById("fullscreenScanner").classList.add("active");
-      await startFullscreenStream();
+      document.getElementById("scanTopLabel").textContent = `${currentUnit} • ${document.getElementById("scanSesi").value}`;
+      document.getElementById("scanOverlay").classList.add("active");
+      await startScanStream();
     }
 
-    async function startFullscreenStream() {
-      stopAllCameras(true);
-      const fv = document.getElementById("fsVideo");
-      const st = document.getElementById("fsStatus");
-      st.className = "fs-status"; st.textContent = "Membuka kamera...";
+    async function startScanStream() {
+      stopAllCams(true);
+      const v = document.getElementById("scanVideo");
       try {
-        activeStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: currentFacing, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false
-        });
-        fv.srcObject = activeStream;
-        st.textContent = "Mengarahkan kamera ke wajah santri...";
-        scanInterval = setInterval(async () => {
-          if (isScanning || fv.readyState < 2) return;
-          isScanning = true;
-          try {
-            const det = await faceapi
-              .detectSingleFace(fv, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 }))
-              .withFaceLandmarks(true).withFaceDescriptor();
-            if (det) matchDescriptor(det.descriptor, true);
-          } catch (e) {}
-          isScanning = false;
-        }, 600);
-      } catch (err) {
-        st.className = "fs-status warn"; st.textContent = "Izin kamera ditolak.";
-      }
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 } }, audio: false });
+        v.srcObject = activeStream;
+        scanTimer = setInterval(async () => {
+          if (v.readyState < 2) return;
+          const det = await faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 })).withFaceLandmarks(true).withFaceDescriptor();
+          if (det) matchFace(det.descriptor);
+        }, 650);
+      } catch (e) { toast("Izin kamera ditolak."); }
     }
 
-    async function switchFacingMode() {
-      currentFacing = currentFacing === "user" ? "environment" : "user";
-      document.getElementById("fsVideo").style.transform = currentFacing === "user" ? "scaleX(-1)" : "none";
-      await startFullscreenStream();
-    }
-
-    function closeFullscreenScanner() {
-      stopAllCameras();
-      document.getElementById("fullscreenScanner").classList.remove("active");
-      renderLogTable();
-    }
-
-    async function startKelolaCamera() {
-      stopAllCameras();
-      if (!(await ensureModels())) return;
-      const v = document.getElementById("videoKelola");
-      try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 480 } }, audio: false });
-        v.srcObject = activeStream; v.style.display = "block";
-        document.getElementById("overlayKelola").style.display = "none";
-      } catch (e) { showToast("Izin kamera ditolak."); }
-    }
-
-    function stopAllCameras(keepFs = false) {
-      if (scanInterval) { clearInterval(scanInterval); scanInterval = null; }
-      isScanning = false;
+    function switchFacing() { facingMode = facingMode === "user" ? "environment" : "user"; startScanStream(); }
+    function closeScan() { stopAllCams(); document.getElementById("scanOverlay").classList.remove("active"); loadLogScan(); }
+    function stopAllCams(keepOv) {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
       if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
-      const v1 = document.getElementById("videoKelola"); if (v1) { v1.srcObject = null; v1.style.display = "none"; }
-      const o1 = document.getElementById("overlayKelola"); if (o1) o1.style.display = "block";
-      if (!keepFs) { const fv = document.getElementById("fsVideo"); if (fv) fv.srcObject = null; }
+      if (!keepOv) { document.getElementById("scanVideo").srcObject = null; document.getElementById("regVideo").srcObject = null; }
     }
 
-    // ===== ADMIN MODE =====
-    function toggleAdminMode() {
-      if (isAdmin) {
-        isAdmin = false;
-        document.getElementById("btnAdminToggle").classList.remove("unlocked");
-        document.getElementById("btnAdminToggle").textContent = "🔒 Admin";
-        document.getElementById("adminLockNotice").style.display = "block";
-        document.getElementById("adminContent").style.display = "none";
-        showToast("Mode Admin dikunci.");
-      } else {
-        switchTab("kelola");
-      }
-    }
-
-    async function unlockAdmin() {
-      const pin = document.getElementById("inpAdminPin").value.trim();
-      try {
-        const res = await callApi("verifyAdminPin", { pin });
-        if (res.ok) {
-          isAdmin = true;
-          document.getElementById("btnAdminToggle").classList.add("unlocked");
-          document.getElementById("btnAdminToggle").textContent = "🔓 Admin";
-          document.getElementById("adminLockNotice").style.display = "none";
-          document.getElementById("adminContent").style.display = "block";
-          loadMasterSantriUI();
-          loadTakziranUI();
-        } else showToast("PIN salah!");
-      } catch (err) { showToast(err.message); }
-    }
-
-    // ===== ABSENSI & ANTI-DOBEL =====
-    async function loadFaceDataForPos() {
-      const asrama = document.getElementById("posAsrama").value;
-      const jenjang = Array.from(document.querySelectorAll("#jenjangChips .chip.active")).map(c => c.dataset.val);
-      const st = document.getElementById("statusAbsen");
-      st.className = "status-box warn"; st.textContent = "Mengunduh data wajah...";
-      try {
-        const list = await callApi("getSantriList", { asrama, jenjang, includeEmbedding: true });
-        posSantriList = list;
-        const wf = list.filter(x => x.embedding && x.embedding.length === 128).length;
-        st.className = "status-box";
-        st.textContent = `Siap! ${wf} wajah aktif di memori HP (${list.length} santri).`;
-        loadLogHarianUI();
-      } catch (err) { st.className = "status-box err"; st.textContent = err.message; }
-    }
-
-    async function loadLogHarianUI() {
-      const tgl = document.getElementById("absenTanggal").value;
-      const sesi = document.getElementById("absenSesi").value;
-      try {
-        const logs = await callApi("getLogHarian", { tanggal: tgl, sesi });
-        logMap = {};
-        logs.forEach(l => logMap[l.idSantri] = l);
-        renderLogTable();
-      } catch (err) {}
-    }
-
-    async function handlePhotoScan(ev) {
-      const file = ev.target.files[0]; if (!file) return;
-      if (posSantriList.length === 0) await loadFaceDataForPos();
-      if (!(await ensureModels())) return;
-      const img = await fileToImage(file);
-      const det = await faceapi.detectSingleFace(img, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 })).withFaceLandmarks(true).withFaceDescriptor();
-      if (!det) showToast("Wajah tidak terdeteksi.");
-      else matchDescriptor(det.descriptor, false);
-      ev.target.value = "";
-    }
-
-    function matchDescriptor(queryDesc, isFs) {
-      const threshold = parseFloat(document.getElementById("rangeThreshold").value) || 0.45;
-      let best = null, minDist = 999;
-      for (const s of posSantriList) {
+    function matchFace(desc) {
+      const th = parseFloat(document.getElementById("rangeTh").value) || 0.45;
+      let best = null, minD = 999;
+      for (const s of allSantri) {
         if (!s.embedding || s.embedding.length !== 128) continue;
-        const d = euclideanDistance(queryDesc, s.embedding);
-        if (d < minDist) { minDist = d; best = s; }
+        let sum = 0; for (let i = 0; i < 128; i++) { const d = desc[i] - s.embedding[i]; sum += d * d; }
+        const dist = Math.sqrt(sum);
+        if (dist < minD) { minD = dist; best = s; }
       }
-      const st = document.getElementById(isFs ? "fsStatus" : "statusAbsen");
-      if (best && minDist <= threshold) {
-        const now = Date.now();
-        if (cooldownMap[best.id] && (now - cooldownMap[best.id] < 10000)) return;
-        cooldownMap[best.id] = now;
+      const box = document.getElementById("scanResultBox");
+      if (!best || minD > th) return;
+      const now = Date.now();
+      if (cooldown[best.id] && now - cooldown[best.id] < 10000) return;
+      cooldown[best.id] = now;
 
-        const namaPendek = shortTwoWords(best.nama);
-        if (scanMode === "takziran") {
-          syncQueue.push({
-            type: "takziran",
-            timestamp: new Date().toISOString().replace("T"," ").substring(0,19),
-            tanggal: document.getElementById("absenTanggal").value,
-            idSantri: best.id, nama: best.nama, kelas: best.kelas, asrama: best.asrama,
-            jenis: document.getElementById("inpJenisTakziran").value, status: "Hadir",
-            deviceId: document.getElementById("inpDeviceId").value || "HP"
-          });
-          st.className = isFs ? "fs-status ok" : "status-box";
-          st.textContent = `⚠️ ${namaPendek} (${best.kelas}) — Takziran Hadir`;
-          speakText(`${namaPendek}, takziran hadir`);
-          updateSyncUI();
-          return;
-        }
+      const sObj = getActiveSesiObj();
+      const hhmm = new Date().toTimeString().substring(0, 5);
+      const isLate = sObj && sObj.batas && hhmm > sObj.batas;
+      const status = isLate ? "Terlambat" : "Hadir";
+      const nm2 = best.nama.split(/\s+/).slice(0, 2).join(" ");
 
-        // Cek Anti-Dobel Presensi Utama
-        if (logMap[best.id] && logMap[best.id].status === "Hadir") {
-          st.className = isFs ? "fs-status warn" : "status-box warn";
-          st.textContent = `ℹ️ ${namaPendek} sudah presensi`;
-          speakText(`${namaPendek}, sudah hadir`);
-          return;
-        }
+      box.className = "scan-result-box " + (isLate ? "late" : "ok");
+      box.textContent = `✓ ${nm2} (${best.kelasSekolah}) — ${status}`;
+      speak(`${nm2}, ${status}`);
 
-        markAttendance(best, "Hadir");
-        st.className = isFs ? "fs-status ok" : "status-box";
-        st.textContent = `✓ ${namaPendek} (${best.kelas}) — Hadir!`;
-        speakText(`${namaPendek}, hadir`);
-      } else {
-        st.className = isFs ? "fs-status warn" : "status-box warn";
-        st.textContent = `Wajah tidak cocok (${minDist.toFixed(2)})`;
-      }
+      const rec = {
+        type: currentUnit === "Takziran" ? "takziran" : "utama",
+        timestamp: new Date().toISOString().replace("T", " ").substring(0, 19),
+        tanggal: document.getElementById("scanTanggal").value,
+        unit: currentUnit, sesi: document.getElementById("scanSesi").value,
+        idSantri: best.id, nama: best.nama, asrama: best.asrama,
+        kelasSekolah: best.kelasSekolah, kamar: best.kamar, kelasDiniyah: best.kelasDiniyah,
+        jenis: document.getElementById("inpJenisTakziran").value, status, deviceId: "HP"
+      };
+      syncQueue.push(rec);
+      scannedFeed.unshift(`${nm2} (${hhmm})`);
+      document.getElementById("scanMiniFeed").innerHTML = scannedFeed.slice(0, 6).map(x => `<span class="chip active" style="padding:3px 7px;font-size:0.68rem;">${x}</span>`).join("");
+      document.getElementById("queueInfo").textContent = "Antrean: " + syncQueue.length;
     }
 
-    function markAttendance(santri, status) {
-      const tgl = document.getElementById("absenTanggal").value;
-      const sesi = document.getElementById("absenSesi").value || "Umum";
-      const deviceId = document.getElementById("inpDeviceId").value.trim() || "HP";
-      const ts = new Date().toISOString().replace("T", " ").substring(0, 19);
-      logMap[santri.id] = { idSantri: santri.id, nama: santri.nama, kelas: santri.kelas, sesi, status, timestamp: ts };
-      syncQueue.push({
-        type: "utama", timestamp: ts, tanggal: tgl, idSantri: santri.id, nama: santri.nama,
-        asrama: santri.asrama, jenjang: santri.jenjang, kelas: santri.kelas, sesi, status, deviceId
-      });
-      updateSyncUI(); renderLogTable();
-    }
-
-    async function flushSyncQueue() {
-      if (isSyncing || syncQueue.length === 0) return;
-      isSyncing = true;
+    async function flushQueue() {
+      if (!syncQueue.length) return;
       const batch = syncQueue.splice(0, syncQueue.length);
-      updateSyncUI();
-      const utama = batch.filter(x => x.type !== "takziran");
-      const takzir = batch.filter(x => x.type === "takziran");
+      const u = batch.filter(x => x.type !== "takziran");
+      const t = batch.filter(x => x.type === "takziran");
       try {
-        if (utama.length) await callApi("savePresensiBatch", { records: utama });
-        if (takzir.length) await callApi("saveTakziranLogBatch", { records: takzir });
-      } catch (err) {
-        syncQueue = batch.concat(syncQueue);
-      }
-      isSyncing = false;
-      updateSyncUI();
+        if (u.length) await api("savePresensiBatch", { records: u });
+        if (t.length) await api("saveTakziranLogBatch", { records: t });
+      } catch (e) { syncQueue = batch.concat(syncQueue); }
+      document.getElementById("queueInfo").textContent = "Antrean: " + syncQueue.length;
     }
 
-    function updateSyncUI() {
-      const el = document.getElementById("syncStatusText");
-      if (el) el.textContent = isSyncing ? "Mengirim..." : `Antrean kirim: ${syncQueue.length}`;
-      const fc = document.getElementById("fsSyncCount");
-      if (fc) fc.textContent = Object.keys(logMap).length;
-    }
-
-    function renderLogTable() {
-      const kelasFilter = document.getElementById("filterAbsenKelas").value;
-      const tbody = document.getElementById("tbodyLogAbsen");
-      const filtered = posSantriList.filter(s => kelasFilter === "Semua" || s.kelas === kelasFilter);
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;">Tidak ada santri.</td></tr>'; return;
-      }
-      tbody.innerHTML = filtered.map((s, i) => {
-        const cur = (logMap[s.id] && logMap[s.id].status) || "Absen";
-        const cls = cur === "Hadir" ? "b-h" : cur === "Bolos" ? "b-b" : cur === "Sakit" ? "b-s" : cur === "Izin" ? "b-i" : "b-a";
-        return `<tr><td>${i+1}</td><td class="sticky-col">${escapeHtml(s.nama)}</td><td><span class="pill-kelas">${escapeHtml(s.kelas)}</span></td>
-          <td><select style="padding:4px;font-size:0.74rem;width:auto;" class="${cls}" onchange="changeManualStatus('${s.id}',this.value)">
-            <option value="Hadir" ${cur==="Hadir"?"selected":""}>✓ Hadir</option>
-            <option value="Absen" ${cur==="Absen"?"selected":""}>A Absen</option>
-            <option value="Bolos" ${cur==="Bolos"?"selected":""}>B Bolos</option>
-            <option value="Sakit" ${cur==="Sakit"?"selected":""}>S Sakit</option>
-            <option value="Izin" ${cur==="Izin"?"selected":""}>I Izin</option>
-          </select></td></tr>`;
-      }).join("");
-      updateSyncUI();
-    }
-
-    function changeManualStatus(id, status) {
-      const s = posSantriList.find(x => x.id === id);
-      if (s) markAttendance(s, status);
-    }
-
-    // ===== DASHBOARD MONITOR =====
-    async function loadDashboardUI() {
-      const tgl = document.getElementById("absenTanggal").value;
-      const sesi = document.getElementById("absenSesi").value || "Subuh";
-      document.getElementById("dashTitle").textContent = `Presensi: ${sesi} (${tgl})`;
+    async function loadLogScan() {
       try {
-        const d = await callApi("getDashboardLive", { tanggal: tgl, sesi });
-        document.getElementById("dTotalHadir").textContent = `${d.totalHadir} / ${d.totalSantri}`;
-        document.getElementById("dPutra").textContent = `${d.putra.hadir} / ${d.putra.total}`;
-        document.getElementById("dPutri").textContent = `${d.putri.hadir} / ${d.putri.total}`;
-        const pct = d.totalSantri ? Math.round((d.totalHadir / d.totalSantri) * 100) : 0;
-        document.getElementById("dPersen").textContent = pct + "%";
-
-        document.getElementById("dashKelasGrid").innerHTML = d.perKelas.map(k => {
-          const kp = k.total ? Math.round((k.hadir / k.total) * 100) : 0;
-          return `<div class="d-kelas">
-            <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
-              <span>${escapeHtml(k.kelas)} (${k.asrama})</span><span>${k.hadir}/${k.total} (${kp}%)</span>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${kp}%;"></div></div>
-          </div>`;
-        }).join("");
-
-        document.getElementById("dashRecentFeed").innerHTML = d.recent.length
-          ? d.recent.map(r => `<span class="badge b-h">✓ ${escapeHtml(shortTwoWords(r.nama))} (${escapeHtml(r.kelas)})</span>`).join("")
-          : '<span style="color:#94a3b8;">Belum ada presensi masuk.</span>';
-      } catch (err) {}
-    }
-
-    function toggleDashFullscreen() {
-      document.getElementById("dashWrap").classList.toggle("fullscreen");
-    }
-
-    // ===== REKAP HARIAN / MINGGUAN / BULANAN =====
-    function toggleRekapInputs() {
-      const m = document.getElementById("rekapMode").value;
-      document.getElementById("wrapRekapBulan").style.display = m === "bulanan" ? "block" : "none";
-      document.getElementById("wrapRekapTgl").style.display = m === "bulanan" ? "none" : "block";
-    }
-
-    async function loadRekapUI() {
-      const mode = document.getElementById("rekapMode").value;
-      const bulan = document.getElementById("rekapBulan").value;
-      const tanggal = document.getElementById("rekapTanggal").value;
-      const kelasFilter = document.getElementById("rekapKelas").value;
-      const sesiFilter = document.getElementById("rekapSesi").value;
-      try {
-        const res = await callApi("getRekapPeriode", { mode, tanggal, bulan, kelasFilter, sesiFilter });
-        lastRekapData = res;
-        document.getElementById("printSubTitle").textContent = `Mode: ${mode.toUpperCase()} | Periode: ${res.periodeLabel} | Kelas: ${kelasFilter} | Presensi: ${sesiFilter}`;
-        renderRekapTable(res);
-      } catch (err) { showToast(err.message); }
-    }
-
-    function renderRekapTable(res) {
-      const thead = document.getElementById("theadRekap");
-      const tbody = document.getElementById("tbodyRekap");
-      const tglH = res.tanggalList.map(t => `<th>${t.substring(5)}</th>`).join("");
-      thead.innerHTML = `<tr><th>NO</th><th class="sticky-col">NAMA SANTRI</th><th>KELAS</th>${tglH}<th>TOTAL</th></tr>`;
-      let totH = 0, totS = 0, totI = 0, totA = 0;
-
-      tbody.innerHTML = res.santri.map((s, i) => {
-        let h = 0;
-        const cells = res.tanggalList.map(t => {
-          const st = (res.matrix[s.id] && res.matrix[s.id][t]) || "Absen";
-          if (st === "Hadir") { h++; totH++; }
-          else if (st === "Sakit") totS++;
-          else if (st === "Izin") totI++;
-          else totA++;
-          const lbl = st === "Hadir" ? "✓" : st[0];
-          const cls = st === "Hadir" ? "b-h" : st === "Sakit" ? "b-s" : st === "Izin" ? "b-i" : st === "Bolos" ? "b-b" : "b-a";
-          return `<td style="text-align:center;"><span class="badge ${cls}">${lbl}</span></td>`;
-        }).join("");
-        const pct = res.tanggalList.length ? Math.round((h / res.tanggalList.length) * 100) : 0;
-        return `<tr><td>${i+1}</td><td class="sticky-col">${escapeHtml(s.nama)}</td><td>${escapeHtml(s.kelas)}</td>${cells}<td style="text-align:center;font-weight:700;color:var(--purple);">${h} (${pct}%)</td></tr>`;
-      }).join("");
-
-      document.getElementById("rekapSummary").innerHTML = `
-        <div class="s-card b-h"><span class="num">${totH}</span>Hadir</div>
-        <div class="s-card b-s"><span class="num">${totS}</span>Sakit</div>
-        <div class="s-card b-i"><span class="num">${totI}</span>Izin</div>
-        <div class="s-card b-a"><span class="num">${totA}</span>Absen</div>`;
-    }
-
-    function copyLaporanWA() {
-      const tgl = document.getElementById("absenTanggal").value;
-      const sesi = document.getElementById("absenSesi").value;
-      const list = posSantriList;
-      let h = 0, belum = [];
-      list.forEach(s => {
-        const st = (logMap[s.id] && logMap[s.id].status) || "Absen";
-        if (st === "Hadir") h++; else belum.push(`${s.nama} (${s.kelas})`);
-      });
-      let txt = `*REKAP PRESENSI SANTRI*\nPresensi: ${sesi}\nTanggal: ${tgl}\n✅ Hadir: ${h}\n❌ Belum Hadir: ${belum.length}`;
-      if (belum.length) txt += "\n\n" + belum.map((n,i) => `${i+1}. ${n}`).join("\n");
-      copyText(txt, "Laporan WA tersalin!");
-    }
-
-    function downloadRekapCSV() {
-      if (!lastRekapData) return showToast("Tampilkan rekap dulu.");
-      let csv = ["NO,NAMA,KELAS," + lastRekapData.tanggalList.join(",")].join("\n") + "\n";
-      lastRekapData.santri.forEach((s, i) => {
-        const row = lastRekapData.tanggalList.map(t => (lastRekapData.matrix[s.id] && lastRekapData.matrix[s.id][t]) || "Absen");
-        csv += `${i+1},"${s.nama}","${s.kelas}",${row.join(",")}\n`;
-      });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = `rekap_${lastRekapData.mode}_${lastRekapData.periodeLabel}.csv`;
-      a.click();
-    }
-
-    async function arsipkanBulanIni() {
-      const bln = document.getElementById("rekapBulan").value;
-      if (!confirm(`Arsipkan data bulan ${bln}?`)) return;
-      try { const res = await callApi("arsipkanBulanLama", { bulanTarget: bln }); showToast(res.message); } catch (e) { showToast(e.message); }
-    }
-
-    // ===== ADMIN: MASTER SANTRI & TAKZIRAN =====
-    async function loadMasterSantriUI() {
-      const asrama = document.getElementById("filterKelolaAsrama").value;
-      const kelas = document.getElementById("filterKelolaKelas").value;
-      const c = document.getElementById("accordionSantri");
-      try {
-        const list = await callApi("getSantriList", { asrama, kelas, includeEmbedding: false });
-        masterCache = list;
-        document.getElementById("badgeTotalSantri").textContent = list.length + " santri";
-        const groups = {};
-        list.forEach(s => { const k = s.kelas || "Lainnya"; (groups[k] = groups[k] || []).push(s); });
-        c.innerHTML = Object.keys(groups).sort().map((kls, gi) => `
-          <div class="kelas-group" id="kg-${gi}">
-            <button type="button" class="kelas-header" onclick="document.getElementById('kg-${gi}').classList.toggle('open')">
-              <span><span class="pill-kelas">${escapeHtml(kls)}</span> ${groups[kls].length} santri</span><span>▾</span>
-            </button>
-            <div class="kelas-body"><table><tbody>${groups[kls].map((s,i) => `
-              <tr><td>${i+1}</td><td class="sticky-col">${escapeHtml(s.nama)}</td>
-              <td>${s.hasEmbedding ? '<span class="badge b-h">Ada</span>' : '<span class="badge b-a">Kosong</span>'}</td>
-              <td>
-                <button class="btn btn-outline btn-sm" onclick="editSantri('${s.id}')">✎</button>
-                <button class="btn btn-amber btn-sm" onclick="addTakzirPrompt('${s.id}')">⚠️</button>
-                <button class="btn btn-red btn-sm" onclick="hapusSantri('${s.id}','${escapeHtml(s.nama)}')">🗑</button>
-              </td></tr>`).join("")}</tbody></table></div>
-          </div>`).join("");
-      } catch (e) { c.innerHTML = e.message; }
-    }
-
-    async function loadTakziranUI() {
-      try {
-        takziranList = await callApi("getTakziranList");
-        const box = document.getElementById("listTakziranBox");
-        box.innerHTML = takziranList.length ? takziranList.map(t => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #fed7aa;">
-            <span><b>${escapeHtml(t.nama)}</b> (${escapeHtml(t.kelas)}) - ${escapeHtml(t.jenis)}</span>
-            <button class="btn btn-green btn-sm" onclick="selesaiTakziran('${t.idSantri}')">Selesai</button>
-          </div>`).join("") : "Tidak ada santri dalam masa takziran.";
+        const logs = await api("getLogHarian", { tanggal: document.getElementById("scanTanggal").value, unit: currentUnit, sesi: document.getElementById("scanSesi").value });
+        document.getElementById("tbodyScanLog").innerHTML = logs.length
+          ? logs.map((l, i) => `<tr><td>${i+1}</td><td style="text-align:left;font-weight:700;">${l.nama}</td><td>${l.kelasSekolah}</td><td class="${l.status==='Hadir'?'st-h':'st-a'}">${l.status}</td></tr>`).join("")
+          : '<tr><td colspan="4" style="color:var(--muted);">Belum ada scan.</td></tr>';
       } catch (e) {}
     }
 
-    async function addTakzirPrompt(id) {
-      const s = masterCache.find(x => x.id === id); if (!s) return;
-      const jenis = prompt("Jenis takziran untuk " + s.nama + ":", "Apel Takziran");
-      if (!jenis) return;
-      try { const res = await callApi("saveTakziran", { idSantri: s.id, nama: s.nama, kelas: s.kelas, asrama: s.asrama, jenis }); showToast(res.message); loadTakziranUI(); } catch (e) { showToast(e.message); }
+    /* ===== DASHBOARD & REKAP ===== */
+    function applyDashToggles() {
+      document.getElementById("secKpi").style.display = document.getElementById("tgKpi").checked ? "grid" : "none";
+      document.getElementById("secGrafik").style.display = document.getElementById("tgGrafik").checked ? "grid" : "none";
+      document.getElementById("secFeed").style.display = document.getElementById("tgFeed").checked ? "block" : "none";
+      document.getElementById("secTabel").style.display = document.getElementById("tgTabel").checked ? "block" : "none";
+    }
+    function onRkUnitChange() {
+      const u = document.getElementById("rkUnit").value;
+      const sel = document.getElementById("rkSesi");
+      sel.innerHTML = '<option value="Semua">Semua Sesi</option>';
+      cfg.sesiList.filter(s => s.unit === u).forEach(s => sel.add(new Option(s.nama, s.nama)));
+    }
+    function toggleRkMode() {
+      const m = document.getElementById("rkMode").value;
+      document.getElementById("wrapRkSesi").style.display = m === "matriks" ? "block" : "none";
+      document.getElementById("wrapRkGroupVal").style.display = m === "santri" ? "none" : "block";
+      document.getElementById("wrapRkSantri").style.display = m === "santri" ? "block" : "none";
+    }
+    function populateRkGroupVals() {
+      const gt = document.getElementById("rkGroupType").value;
+      const arr = gt === "kamar" ? cfg.kamarList : (gt === "kelas_diniyah" ? cfg.kelasDiniyahList : cfg.kelasSekolahList);
+      fillSel("rkGroupVal", arr, true);
     }
 
-    async function selesaiTakziran(id) {
-      try { const res = await callApi("removeTakziran", { idSantri: id }); showToast(res.message); loadTakziranUI(); } catch (e) { showToast(e.message); }
+    async function loadDashRekap() {
+      const unit = document.getElementById("rkUnit").value;
+      const mode = document.getElementById("rkMode").value;
+      const bulan = document.getElementById("rkBulan").value;
+      const sesi = document.getElementById("rkSesi").value;
+      const groupType = document.getElementById("rkGroupType").value;
+      const groupVal = document.getElementById("rkGroupVal").value;
+      document.getElementById("printSub").textContent = `Unit: ${unit} | Bulan: ${bulan} | Kelompok: ${groupVal}`;
+
+      // Update KPI & Grafik
+      try {
+        const d = await api("getDashboardLive", { tanggal: cfg.currentTanggal, unit, sesi });
+        document.getElementById("kpiHadir").textContent = `${d.totalHadir} / ${d.totalSantri}`;
+        document.getElementById("kpiPutra").textContent = `${d.putra.hadir} / ${d.putra.total}`;
+        document.getElementById("kpiPutri").textContent = `${d.putri.hadir} / ${d.putri.total}`;
+        document.getElementById("kpiOther").textContent = d.totalIzin + d.totalSakit + d.totalTelat;
+        document.getElementById("secGrafik").innerHTML = d.perKelas.map(k => {
+          const pct = k.total ? Math.round((k.hadir / k.total) * 100) : 0;
+          return `<div class="prog-item"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>${k.label}</span><span>${k.hadir}/${k.total} (${pct}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
+        }).join("");
+        document.getElementById("dashFeedBox").innerHTML = d.recent.length
+          ? d.recent.map(r => `<span class="chip active" style="padding:3px 7px;font-size:0.7rem;">✓ ${r.nama.split(' ')[0]} (${r.sesi})</span>`).join("")
+          : "Belum ada scan masuk.";
+      } catch (e) {}
+
+      // Update Tabel Rekap
+      try {
+        if (mode === "matriks") {
+          const m = await api("getRekapMatriksBulanan", { bulan, unit, sesi, groupType, groupVal });
+          lastMatriks = m;
+          const thDays = m.days.map(x => `<th class="${x.isLibur?'th-libur':''}">${x.d}</th>`).join("");
+          document.getElementById("theadRk").innerHTML = `<tr><th class="sticky-no">No</th><th class="sticky-nama">Nama Santri</th>${thDays}<th>H</th><th>S</th><th>I</th><th>A</th><th>%</th></tr>`;
+          document.getElementById("tbodyRk").innerHTML = m.santri.map((s, idx) => {
+            let h = 0, sk = 0, iz = 0, al = 0, eff = 0;
+            const tds = m.days.map(x => {
+              if (x.isLibur) return `<td class="td-libur">L</td>`;
+              eff++;
+              const st = (m.matrix[s.id] && m.matrix[s.id][x.tanggal]) || "Alpha";
+              if (st === "Hadir" || st === "Terlambat") { h++; return `<td class="st-h">•</td>`; }
+              if (st === "Sakit") { sk++; return `<td class="st-s">S</td>`; }
+              if (st === "Izin") { iz++; return `<td class="st-i">I</td>`; }
+              al++; return `<td class="st-a">A</td>`;
+            }).join("");
+            const pct = eff ? Math.round((h / eff) * 100) : 0;
+            return `<tr><td class="sticky-no">${idx+1}</td><td class="sticky-nama">${s.nama}</td>${tds}<td class="st-h">${h}</td><td class="st-s">${sk}</td><td class="st-i">${iz}</td><td class="st-a">${al}</td><td style="font-weight:800;">${pct}%</td></tr>`;
+          }).join("");
+        } else if (mode === "gabungan") {
+          const g = await api("getRekapGabungan", { bulan, groupType, groupVal });
+          document.getElementById("theadRk").innerHTML = `<tr><th class="sticky-no">No</th><th class="sticky-nama">Nama Santri</th><th>Sekolah (H)</th><th>Pesantren (H)</th><th>Diniyah (H)</th></tr>`;
+          document.getElementById("tbodyRk").innerHTML = g.santri.map((s, i) => {
+            const st = g.stats[s.id];
+            return `<tr><td class="sticky-no">${i+1}</td><td class="sticky-nama">${s.nama}</td><td class="st-h">${st.Sekolah.h}</td><td class="st-h">${st.Pesantren.h}</td><td class="st-h">${st.Diniyah.h}</td></tr>`;
+          }).join("");
+        } else {
+          const r = await api("getRekapSantri", { idSantri: document.getElementById("rkSantriId").value, bulan });
+          document.getElementById("theadRk").innerHTML = `<tr><th>Tanggal</th><th>Unit</th><th>Sesi</th><th>Status</th></tr>`;
+          document.getElementById("tbodyRk").innerHTML = r.logs.map(l => `<tr><td>${l.tanggal}</td><td>${l.unit}</td><td>${l.sesi}</td><td>${l.status}</td></tr>`).join("") || '<tr><td colspan="4">Tidak ada riwayat.</td></tr>';
+        }
+      } catch (e) { toast(e.message); }
     }
 
-    function editSantri(id) {
-      const s = masterCache.find(x => x.id === id); if (!s) return;
-      document.getElementById("editSantriId").value = s.id;
-      document.getElementById("inpNama").value = s.nama;
-      document.getElementById("inpAsrama").value = s.asrama;
-      document.getElementById("inpJenjang").value = s.jenjang || "Kelas 7";
-      document.getElementById("inpKelas").value = s.kelas;
+    /* ===== EXPORT EXCEL RAPI & BERWARNA (EXCELJS) ===== */
+    async function exportExcelMatriks() {
+      if (!lastMatriks || typeof ExcelJS === "undefined") return toast("Tampilkan rekap Matriks Bulanan dulu.");
+      const m = lastMatriks;
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("Rekap Presensi");
+
+      const header = ["No", "Nama Santri", ...m.days.map(d => String(d.d)), "H", "S", "I", "A", "%"];
+      const hRow = ws.addRow(header);
+      hRow.eachCell((cell, col) => {
+        const isLib = col > 2 && col <= 2 + m.days.length && m.days[col - 3].isLibur;
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: isLib ? "FFBE123C" : "FF0F172A" } };
+        cell.font = { color: { argb: "FFFFFFFF" }, bold: true, size: 10 };
+        cell.alignment = { horizontal: "center", vertical: "middle" };
+        cell.border = { top:{style:"thin"}, left:{style:"thin"}, bottom:{style:"thin"}, right:{style:"thin"} };
+      });
+
+      m.santri.forEach((s, idx) => {
+        let h = 0, sk = 0, iz = 0, al = 0, eff = 0;
+        const vals = [idx + 1, s.nama];
+        m.days.forEach(x => {
+          if (x.isLibur) { vals.push("L"); return; }
+          eff++;
+          const st = (m.matrix[s.id] && m.matrix[s.id][x.tanggal]) || "Alpha";
+          if (st === "Hadir" || st === "Terlambat") { h++; vals.push("•"); }
+          else if (st === "Sakit") { sk++; vals.push("S"); }
+          else if (st === "Izin") { iz++; vals.push("I"); }
+          else { al++; vals.push("A"); }
+        });
+        vals.push(h, sk, iz, al, (eff ? Math.round((h / eff) * 100) : 0) + "%");
+        const row = ws.addRow(vals);
+        row.eachCell((cell, col) => {
+          cell.border = { top:{style:"thin",color:{argb:"FFE2E8F0"}}, left:{style:"thin",color:{argb:"FFE2E8F0"}}, bottom:{style:"thin",color:{argb:"FFE2E8F0"}}, right:{style:"thin",color:{argb:"FFE2E8F0"}} };
+          cell.alignment = { horizontal: col === 2 ? "left" : "center" };
+          if (col > 2 && col <= 2 + m.days.length && m.days[col - 3].isLibur) {
+            cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFF1F2" } };
+            cell.font = { color: { argb: "FFE11D48" }, bold: true };
+          }
+        });
+      });
+      ws.getColumn(1).width = 5; ws.getColumn(2).width = 28;
+      const buf = await wb.xlsx.writeBuffer();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      a.download = `Rekap_${m.unit}_${m.bulan}_${m.groupVal}.xlsx`;
+      a.click();
     }
-    function resetFormSantri() {
-      document.getElementById("editSantriId").value = "";
-      document.getElementById("inpNama").value = "";
-      document.getElementById("inpKelas").value = "";
+
+    /* ===== DAFTAR WAJAH (PUBLIK + AKURASI %) ===== */
+    function populateRegSantri() {
+      const k = document.getElementById("regKelas").value;
+      const el = document.getElementById("regSantri"); el.innerHTML = "";
+      allSantri.filter(s => k === "Semua" || s.kelasSekolah === k).forEach(s => {
+        el.add(new Option(`${s.hasEmbedding ? "✅ " : "⚠️ "}${s.nama} (${s.kelasSekolah})`, s.id));
+      });
     }
-    async function hapusSantri(id, nama) {
-      if (!confirm("Nonaktifkan " + nama + "?")) return;
-      try { const res = await callApi("deleteSantri", { id }); showToast(res.message); loadMasterSantriUI(); } catch (e) { showToast(e.message); }
+    async function startRegCamera() {
+      stopAllCams();
+      if (!(await ensureModels())) return;
+      activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 480 } }, audio: false });
+      document.getElementById("regVideo").srcObject = activeStream;
     }
-    async function rekamWajah() {
-      const v = document.getElementById("videoKelola");
-      if (v.style.display === "none") return showToast("Nyalakan kamera dulu.");
-      const det = await faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 })).withFaceLandmarks(true).withFaceDescriptor();
-      if (!det) return showToast("Wajah tidak terdeteksi.");
-      simpanSantriServer(Array.from(det.descriptor));
+    async function captureRegFace() {
+      const v = document.getElementById("regVideo");
+      if (!v.srcObject) return toast("Nyalakan kamera dulu.");
+      const det = await faceapi.detectSingleFace(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 })).withFaceLandmarks(true).withFaceDescriptor();
+      const badge = document.getElementById("regAccBadge");
+      if (!det) { badge.textContent = "Wajah tidak terdeteksi"; badge.style.background = "#fee2e2"; return; }
+      const pct = Math.min(99, Math.round(det.detection.score * 100));
+      pendingFaceDesc = Array.from(det.descriptor);
+      badge.textContent = `Akurasi Deteksi: ${pct}%`;
+      badge.style.background = pct >= 85 ? "#dcfce7" : "#fef3c7";
+      document.getElementById("btnSaveFace").disabled = false;
     }
-    async function handlePhotoRegister(ev) {
-      const f = ev.target.files[0]; if (!f || !(await ensureModels())) return;
-      const img = await fileToImage(f);
-      const det = await faceapi.detectSingleFace(img, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 })).withFaceLandmarks(true).withFaceDescriptor();
-      if (!det) return showToast("Wajah tidak terdeteksi.");
-      simpanSantriServer(Array.from(det.descriptor)); ev.target.value = "";
+    async function saveRegFace() {
+      const id = document.getElementById("regSantri").value;
+      if (!id || !pendingFaceDesc) return;
+      try {
+        const res = await api("saveSantriFace", { id, embedding: pendingFaceDesc });
+        toast(res.message);
+        const s = allSantri.find(x => x.id === id); if (s) { s.hasEmbedding = true; s.embedding = pendingFaceDesc; }
+        populateRegSantri(); document.getElementById("btnSaveFace").disabled = true;
+      } catch (e) { toast(e.message); }
     }
-    async function simpanSantriServer(embedding) {
+
+    /* ===== ADMIN SUB-MENU ===== */
+    function openAdminSec(id, btn) {
+      document.querySelectorAll(".admin-sec").forEach(s => s.classList.remove("active"));
+      document.getElementById("adm-" + id).classList.add("active");
+      document.querySelectorAll(".admin-subtabs .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    async function saveAdminConfig() {
       const payload = {
-        id: document.getElementById("editSantriId").value,
-        nama: document.getElementById("inpNama").value.trim(),
-        asrama: document.getElementById("inpAsrama").value,
-        jenjang: document.getElementById("inpJenjang").value,
-        kelas: document.getElementById("inpKelas").value.trim(),
-        embedding
+        app_title: document.getElementById("cfgTitle").value.trim(),
+        app_subtitle: document.getElementById("cfgSubtitle").value.trim(),
+        default_theme: document.getElementById("cfgTheme").value
       };
+      const np = document.getElementById("cfgPin").value.trim();
+      if (np) payload.admin_pin = np;
       try {
-        const res = await callApi("saveSantri", payload);
-        showToast(res.message); resetFormSantri(); loadMasterSantriUI();
-      } catch (e) { showToast(e.message); }
+        const res = await api("updateConfig", payload);
+        toast(res.message);
+        document.getElementById("hdrTitle").textContent = payload.app_title;
+        document.getElementById("hdrSubtitle").textContent = payload.app_subtitle;
+        applyTheme(payload.default_theme);
+      } catch (e) { toast(e.message); }
     }
-    async function exportJsonBackup() {
+    async function saveNewSantri() {
       try {
-        const list = await callApi("getSantriList", { includeEmbedding: true });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(list, null, 2)], { type: "application/json" }));
-        a.download = "backup_santri_wajah.json"; a.click();
-      } catch (e) { showToast(e.message); }
+        const res = await api("saveSantri", {
+          nama: document.getElementById("sNama").value.trim(),
+          asrama: document.getElementById("sAsrama").value,
+          kelasSekolah: document.getElementById("sKelasSek").value.trim(),
+          kamar: document.getElementById("sKamar").value.trim(),
+          kelasDiniyah: document.getElementById("sKelasDin").value.trim()
+        });
+        toast(res.message); initApp();
+      } catch (e) { toast(e.message); }
     }
-    function importJsonBackup(ev) {
+    function importJsonFile(ev) {
       const f = ev.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = async e => {
-        try {
-          const d = JSON.parse(e.target.result);
-          const arr = Array.isArray(d) ? d : (d.students || d.data || []);
-          const res = await callApi("importSantriBatch", { items: arr });
-          showToast(res.message); loadMasterSantriUI();
-        } catch (err) { showToast(err.message); }
+        const d = JSON.parse(e.target.result);
+        const res = await api("importSantriBatch", { items: Array.isArray(d) ? d : (d.data || d.students || []) });
+        toast(res.message); initApp();
       };
-      r.readAsText(f); ev.target.value = "";
+      r.readAsText(f);
     }
-
-    function euclideanDistance(a, b) { let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i]-b[i]; s += d*d; } return Math.sqrt(s); }
-    function fileToImage(f) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); }); }
-    function copyText(txt, msg) {
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => showToast("Gagal salin"));
+    function renderAdmJadwal() {
+      document.getElementById("admJadwalList").innerHTML = cfg.sesiList.map((s, i) => `
+        <div class="row-3" style="margin-bottom:6px;align-items:center;">
+          <input type="text" id="jd-nm-${i}" value="${s.nama}">
+          <input type="time" id="jd-ml-${i}" value="${s.mulai}">
+          <input type="time" id="jd-bt-${i}" value="${s.batas}">
+        </div>`).join("");
     }
-    function escapeHtml(str) { return String(str||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+    async function saveAdminJadwal() {
+      const list = cfg.sesiList.map((s, i) => ({
+        ...s,
+        nama: document.getElementById("jd-nm-" + i).value,
+        mulai: document.getElementById("jd-ml-" + i).value,
+        batas: document.getElementById("jd-bt-" + i).value
+      }));
+      try { const res = await api("saveSesiSchedule", { sesiList: list }); toast(res.message); cfg.sesiList = list; } catch (e) { toast(e.message); }
+    }
+    async function addLibur() {
+      try {
+        const res = await api("saveLibur", {
+          tanggal: document.getElementById("lbTgl").value,
+          unit: document.getElementById("lbUnit").value,
+          keterangan: document.getElementById("lbKet").value
+        });
+        toast(res.message); cfg.liburList = await api("getLiburList"); renderAdmLibur();
+      } catch (e) { toast(e.message); }
+    }
+    function renderAdmLibur() {
+      document.getElementById("admLiburList").innerHTML = (cfg.liburList || []).map(l =>
+        `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);"><span><b>${l.tanggal}</b> [${l.unit}] - ${l.keterangan}</span><button class="btn btn-red btn-sm" onclick="delLibur('${l.tanggal}','${l.unit}')">Hapus</button></div>`).join("") || "Belum ada libur khusus.";
+    }
+    async function delLibur(t, u) {
+      await api("deleteLibur", { tanggal: t, unit: u });
+      cfg.liburList = await api("getLiburList"); renderAdmLibur();
+    }
+    async function loadAdmTakzir() {
+      const list = await api("getTakziranList");
+      document.getElementById("admTakzirList").innerHTML = list.map(t =>
+        `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);"><span><b>${t.nama}</b> - ${t.jenis}</span><button class="btn btn-sm" onclick="doneTakzir('${t.idSantri}')">Selesai</button></div>`).join("") || "Tidak ada santri takziran.";
+    }
+    async function addTakzir() {
+      const id = document.getElementById("tzSantri").value;
+      const s = allSantri.find(x => x.id === id); if (!s) return;
+      await api("saveTakziran", { idSantri: s.id, nama: s.nama, kelasSekolah: s.kelasSekolah, kamar: s.kamar, asrama: s.asrama, jenis: document.getElementById("tzJenis").value });
+      loadAdmTakzir(); toast("Ditambahkan.");
+    }
+    async function doneTakzir(id) { await api("removeTakziran", { idSantri: id }); loadAdmTakzir(); }
   </script>
 </body>
 </html>
